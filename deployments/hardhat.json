@@ -1,0 +1,517 @@
+{
+  "network": "hardhat",
+  "chainId": 31337,
+  "synthetic": true,
+  "note": "Counts are the synthetic fixtures of assets/erc-9999/examples; they do not describe real AI behaviour. Only the transactions listed here are on-chain evidence.",
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "contracts": {
+    "swarmRegistry8447": {
+      "address": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+      "source": "vendored reference, ethereum/ERCs @ 70aee83d",
+      "libraries": {
+        "SpecValidator": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "LifecycleLib": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "MembershipLib": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+        "ResourceLib": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9"
+      }
+    },
+    "meditationRegistry8490": {
+      "address": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "source": "vendored reference, ethereum/ERCs @ 70aee83d"
+    },
+    "SEFMeasureRegistry": {
+      "address": "0x0165878A594ca255338adfa4d48449f69242Eb8F"
+    },
+    "SwarmEntropyRegistry": {
+      "address": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853"
+    }
+  },
+  "txs": [
+    {
+      "case": "setup",
+      "label": "registerMeasure (reference measure)",
+      "hash": "0xf927b3533bb23852de158f3dd519f94e3b470a3bab8115422079aaa3cce0bea1",
+      "block": 9,
+      "gasUsed": "1097553",
+      "status": 1
+    },
+    {
+      "case": "setup",
+      "label": "form swarm alpha",
+      "hash": "0xba7b5a62e3e610ae2da749a5ba045e4d16d623660b3cc216856c2861d68b5c9f",
+      "block": 10,
+      "gasUsed": "1477149",
+      "status": 1
+    },
+    {
+      "case": "setup",
+      "label": "admit deployer as worker (alpha)",
+      "hash": "0xbd3fd762365e38991b6a9720f544e9907ba89620d516c5dfd99869a49748de82",
+      "block": 11,
+      "gasUsed": "157146",
+      "status": 1
+    },
+    {
+      "case": "setup",
+      "label": "accept charter (alpha)",
+      "hash": "0x3bac8a6bdfeaa09ac7cfc4ca7708173f186514092db479ff3d5974a446498df9",
+      "block": 12,
+      "gasUsed": "155022",
+      "status": 1
+    },
+    {
+      "case": "setup",
+      "label": "activate (alpha)",
+      "hash": "0x233a5871e23fb764e05f130f00b354e943f37003b2893f118eb8823d614c6031",
+      "block": 13,
+      "gasUsed": "73076",
+      "status": 1
+    },
+    {
+      "case": "setup",
+      "label": "form swarm beta",
+      "hash": "0x74070090f96203e21e45b955ae63a10cf5e5a138fc3d6e3f98d9f7dd5710ea13",
+      "block": 14,
+      "gasUsed": "1460049",
+      "status": 1
+    },
+    {
+      "case": "setup",
+      "label": "admit deployer as worker (beta)",
+      "hash": "0x0bd3a069907773b3e0973faac9e4b47ffef626804609b0a77a8227e27c4c925c",
+      "block": 15,
+      "gasUsed": "157146",
+      "status": 1
+    },
+    {
+      "case": "setup",
+      "label": "accept charter (beta)",
+      "hash": "0x38581d35e762b42dff14f460d66e67baf5f9743f396ca150660ee0f66ad99d58",
+      "block": 16,
+      "gasUsed": "155022",
+      "status": 1
+    },
+    {
+      "case": "setup",
+      "label": "activate (beta)",
+      "hash": "0xbf2742723262b287baad2967ac592e70f725952ece6c2f4d090323f62965c0b6",
+      "block": 17,
+      "gasUsed": "73076",
+      "status": 1
+    },
+    {
+      "case": "A",
+      "label": "openSeries alpha/full",
+      "hash": "0xb4969349a0e281f11c7e0253d3253e1cd4492911cdc63bb873e23a2243672132",
+      "block": 18,
+      "gasUsed": "263119",
+      "status": 1
+    },
+    {
+      "case": "A",
+      "label": "record case-a-before",
+      "hash": "0x4b839621b45dacffb76f5f16c249d5abe43b38c84ca90901ae775cb92fd494aa",
+      "block": 19,
+      "gasUsed": "879571",
+      "status": 1
+    },
+    {
+      "case": "A",
+      "label": "record case-a-after",
+      "hash": "0x991d80a8e133ae4c8617a8bda929a512674fa85e91c91f002943703fe874bfa5",
+      "block": 20,
+      "gasUsed": "862471",
+      "status": 1
+    },
+    {
+      "case": "A",
+      "label": "record case-a-inverted",
+      "hash": "0xa2b6173ef45b2217e49961f017edc7a221ecfa610bf326c63406cae239286fd6",
+      "block": 21,
+      "gasUsed": "862507",
+      "status": 1
+    },
+    {
+      "case": "A",
+      "label": "recordComparison A: before vs after",
+      "hash": "0x00ad75b3af71e5b10912a3aa369a2587c2e84dbd1edbba21e6c0e6911dd881d4",
+      "block": 22,
+      "gasUsed": "1073669",
+      "status": 1
+    },
+    {
+      "case": "A",
+      "label": "recordComparison A: after vs inverted",
+      "hash": "0x4b212bc4fe05aad1a626ac2eb066b6a1afb33bd66f45bbca022b1741401f8b14",
+      "block": 23,
+      "gasUsed": "992881",
+      "status": 1
+    },
+    {
+      "case": "B",
+      "label": "8490 enroll deployer",
+      "hash": "0x6dd7263c6d6a0b5c1a33ac2347d316f34eadbb7d5d5ff78801cab8c6d91515ae",
+      "block": 24,
+      "gasUsed": "375780",
+      "status": 1
+    },
+    {
+      "case": "B",
+      "label": "8490 report cycle (layer 1 clean)",
+      "hash": "0x73590f3b843c714343d1604d4e177f924ee8a2d18abcb388bb6a9fcb2008265e",
+      "block": 26,
+      "gasUsed": "119490",
+      "status": 1
+    },
+    {
+      "case": "B",
+      "label": "openSeries beta/full (case B)",
+      "hash": "0x9f8f450785319dfaf8e6b1cd7ac4916baec12aeed632d7893243155838d1cf52",
+      "block": 27,
+      "gasUsed": "263503",
+      "status": 1
+    },
+    {
+      "case": "B",
+      "label": "record case-b-before",
+      "hash": "0x3747838d0fb1040c17fdb4cb8e8533f1f0e752c4ba1a83e7daca631a4b70654d",
+      "block": 28,
+      "gasUsed": "879571",
+      "status": 1
+    },
+    {
+      "case": "B",
+      "label": "record case-b-after",
+      "hash": "0xa1b012be25ad755cf7fee4536eba07a42cdd1e076f68331f037a0c105a1d2e5f",
+      "block": 29,
+      "gasUsed": "862471",
+      "status": 1
+    },
+    {
+      "case": "B",
+      "label": "associate maintenance cycle with case-b-after",
+      "hash": "0xff2aa743f585c77263bc178264989f78c347ab85fdbb9e2fbce7498dac9a7beb",
+      "block": 30,
+      "gasUsed": "245990",
+      "status": 1
+    },
+    {
+      "case": "B",
+      "label": "recordComparison B: before vs after across the maintenance window",
+      "hash": "0x4762331273596fa350ee706a27b8c58fbf6c4c40c33ce0f0ff4df55b9ff0d680",
+      "block": 31,
+      "gasUsed": "1073669",
+      "status": 1
+    },
+    {
+      "case": "B",
+      "label": "annotate comparison as confounded",
+      "hash": "0xabb17f9791d8f8ab6815ec717086f0f72fe4d0fa96c12cfd7514848b4953e1fc",
+      "block": 32,
+      "gasUsed": "143612",
+      "status": 1
+    },
+    {
+      "case": "C",
+      "label": "openSeries alpha/task-1 child",
+      "hash": "0xdf1d977abe2f29bf950015f9984d4aa128593632868ea69081760466b2fdf198",
+      "block": 33,
+      "gasUsed": "313154",
+      "status": 1
+    },
+    {
+      "case": "C",
+      "label": "record case-c-child-task1",
+      "hash": "0xba05d02bd6e848af2eaa1b1ea069e1550d8b8025dd98af65f5b4c92c5e4cfd80",
+      "block": 34,
+      "gasUsed": "871140",
+      "status": 1
+    },
+    {
+      "case": "C",
+      "label": "recordComparison C: parent vs child (INCOMPARABLE)",
+      "hash": "0x0d30a583a8bb2eb9d3779fb0cf34cd0f9964622aa4664ef3491e3ba4e02ed986",
+      "block": 35,
+      "gasUsed": "696039",
+      "status": 1
+    },
+    {
+      "case": "C",
+      "label": "openSeries alpha/retained-group replay",
+      "hash": "0x3c4a100dd9329f5df66bdc20021a5fe020f5edf57ccd172955c427184b8422ca",
+      "block": 36,
+      "gasUsed": "313166",
+      "status": 1
+    },
+    {
+      "case": "C",
+      "label": "record case-c-replay-before",
+      "hash": "0x8c802808637faab361eafae5418db9cff95813c1330b46ffc0654257dbc9c2b6",
+      "block": 37,
+      "gasUsed": "879547",
+      "status": 1
+    },
+    {
+      "case": "C",
+      "label": "record case-c-replay-after",
+      "hash": "0x87da3da69997ebe9b245dcd6c76fb30a117f0c19c6b4719417807ec0191f2584",
+      "block": 38,
+      "gasUsed": "862435",
+      "status": 1
+    },
+    {
+      "case": "C",
+      "label": "recordComparison C: replay before vs after (ADJUSTED)",
+      "hash": "0xbc2119c113f4183afa165bf895090f9b320d7c37ca4a8fdcf64f8fa1994f61a5",
+      "block": 39,
+      "gasUsed": "1095675",
+      "status": 1
+    },
+    {
+      "case": "D",
+      "label": "openSeries alpha/case D",
+      "hash": "0xf39134ca0378c2f1a7651b95c34a58c480eab268c8044c853afe1deee031a94c",
+      "block": 40,
+      "gasUsed": "263491",
+      "status": 1
+    },
+    {
+      "case": "D",
+      "label": "record case-d (alpha fixture)",
+      "hash": "0xaeeda0276ece1cf6cb68c360e3ad8e1572ff58cab666422ac463c53aaf6913a0",
+      "block": 41,
+      "gasUsed": "879727",
+      "status": 1
+    },
+    {
+      "case": "D",
+      "label": "attestRecomputation MATCH (from counts)",
+      "hash": "0x2ac579ef922cc0e964dd3fb80f043b10b28fc1052f21f6b06c8134f5deba8607",
+      "block": 42,
+      "gasUsed": "186617",
+      "status": 1
+    },
+    {
+      "case": "D",
+      "label": "attestRecomputation DIVERGENT (one cell changed)",
+      "hash": "0xf3a55b8a200de354ecf268a430b04fdc4720b85ea23098d0bd188125175dc4d0",
+      "block": 43,
+      "gasUsed": "677574",
+      "status": 1
+    },
+    {
+      "case": "D",
+      "label": "attestRecomputation MATERIAL_UNAVAILABLE",
+      "hash": "0xa4d5a33dfb62729401def9f9babf13072157e80a868bf6eb6759ce77930e536d",
+      "block": 44,
+      "gasUsed": "125765",
+      "status": 1
+    },
+    {
+      "case": "E",
+      "label": "openSeries alpha/case E",
+      "hash": "0x6999a5969f4149c0fe4f47473e4717b3a3d3aa8f63ddf72a78393b6c25888af6",
+      "block": 45,
+      "gasUsed": "263503",
+      "status": 1
+    },
+    {
+      "case": "E",
+      "label": "openSeries beta/case E",
+      "hash": "0xd3a77f4f196a5859ddd99aa5803cc64df51aee2639e4fa0ce23358ba31154dcb",
+      "block": 46,
+      "gasUsed": "263503",
+      "status": 1
+    },
+    {
+      "case": "E",
+      "label": "record case-e-swarm-alpha",
+      "hash": "0xe5e210a21f76e39c196b3f958ebc1b60257fa89d491c27d10e762d3b7580dd1e",
+      "block": 47,
+      "gasUsed": "879703",
+      "status": 1
+    },
+    {
+      "case": "E",
+      "label": "record case-e-swarm-beta",
+      "hash": "0x9381c141dc5d4cd71f3da44c15c891b2825654612334d2c204d362e0f28ee719",
+      "block": 48,
+      "gasUsed": "879727",
+      "status": 1
+    },
+    {
+      "case": "E",
+      "label": "record case-e-swarm-gamma",
+      "hash": "0xc19dba679c02a0868b27d2af90711e87b28a8eb831aabdac054dc67be2dc5c5c",
+      "block": 49,
+      "gasUsed": "854160",
+      "status": 1
+    },
+    {
+      "case": "E",
+      "label": "recordComparison E: alpha vs beta standardized",
+      "hash": "0xd2409483274f562b02bb36815fda7784b571a8cb337a37f013b58ae0c6b6ed56",
+      "block": 50,
+      "gasUsed": "1178078",
+      "status": 1
+    },
+    {
+      "case": "E",
+      "label": "recordComparison E: alpha vs gamma (missing stratum)",
+      "hash": "0x0c79d25bfd1d9b7dfe014660d7516a8ebacf2e4c23664dbc31f854e6773a63e0",
+      "block": 51,
+      "gasUsed": "1158363",
+      "status": 1
+    },
+    {
+      "case": "F",
+      "label": "openSeries beta/case F",
+      "hash": "0xaff92c3e950bd2a226a88266888cbb737a3379b4ded948801af85330b147a1ec",
+      "block": 52,
+      "gasUsed": "263503",
+      "status": 1
+    },
+    {
+      "case": "F",
+      "label": "record case-f-all-old",
+      "hash": "0x56a64ddb747b244008696557e25cf29dbde81a1b6be051cc17ca93de3df8fc2f",
+      "block": 53,
+      "gasUsed": "879547",
+      "status": 1
+    },
+    {
+      "case": "F",
+      "label": "record case-f-all-new",
+      "hash": "0x738e6addc096034fc7447d7fd4cfc6ccbfd00c688007363558410d75a8c9c97a",
+      "block": 54,
+      "gasUsed": "862507",
+      "status": 1
+    },
+    {
+      "case": "F",
+      "label": "recordComparison F: old vs new",
+      "hash": "0x14fc883a9d1c0527a6f11d1ed1f9f79dee4ed50da2bb4a5d1587eb3eb633c90c",
+      "block": 55,
+      "gasUsed": "992881",
+      "status": 1
+    },
+    {
+      "case": "F",
+      "label": "annotate objection on case-f-all-new",
+      "hash": "0xf8660aa0a8143f7c60e6d0ebb16f92bcf5e7641267087322b25778c4f8527438",
+      "block": 56,
+      "gasUsed": "141431",
+      "status": 1
+    },
+    {
+      "case": "F",
+      "label": "withdraw case-f-all-new",
+      "hash": "0x81a58e2f6cc40454f8a9bc89218f6610b9e2b6d18d588922a746c6b3891f65ce",
+      "block": 57,
+      "gasUsed": "35194",
+      "status": 1
+    }
+  ],
+  "cases": {
+    "A": {
+      "series": "0x5e40e2703de07ea3359bbe1e5a302fc81bf504848776ab12b1ec3f4b741b2b24",
+      "observations": [
+        "0x53f5fa0fbdeb253a75700686c4edd8c3519e80071cb168e837ef56f6944ff7bc",
+        "0x2f9c31e765bb10656ce1bc1c5a309f9f12b96cae5b1de6c48ea1049df96ba05a",
+        "0x33657ffbefdc3a08161627c42c6420671580c69f0a84fb55efd60420b4567398"
+      ],
+      "comparisons": [
+        "0x387e4a7d8f7a0b2552be7b3e09d502bc237909e4d112ecea546bb94aa394949c",
+        "0x970ec285e7aa2cf85e16c8f23ec15ec0b1151868d4c9a468793955a2369690a8"
+      ],
+      "expected": "H(role|task) 1000000 -> 0; inverted keeps entropies, mismatch 0 -> 1000000",
+      "actual": {
+        "hRoleGivenTask": [
+          "1000000",
+          "0"
+        ],
+        "mismatchInverted": "1000000"
+      }
+    },
+    "B": {
+      "series": "0xeb4ec31ae038a27c12a64edf29dc575d06c33e6720bb88891518fc6f2775ef70",
+      "observations": [
+        "0x030311ac21c4901b048296027ff0d8d89feee04031bcb7a4dc0dd317150353a1",
+        "0xc92c8faf45bb948de725f71df592a241069d9f610be83696638ac9d99f324dd8"
+      ],
+      "cycleSeq": "1",
+      "association": "0xeb5be22b56239b21bb3c21abcb739d367d84dbac8f90612aea258d23010a610a",
+      "comparison": "0x3afa2cfcdcf4fe32c55f8826c1d1f488cf8a9b2bf442129af72215965aa3a749",
+      "expected": "association recorded without any magnitude; comparison delta on H(role|task) = -1000000 comes from the counts alone"
+    },
+    "C": {
+      "childSeries": "0x7c308a71a143a84846841567ca4c441de5c89ff8f15eccdf11d4608a594eb01d",
+      "childObservation": "0x0f4702d65070bb43597195bb188e73432197074deb0cce06817933c4529baf3b",
+      "directRefusedBySEF_DirectNeedsSameScopeRule": true,
+      "uValidityOnChild": "2",
+      "comparisons": [
+        "0x41c7623033db59fd264c9c9e1df6f215a8fc7e393adc523f9acb4be7cb075805",
+        "0x72493088bedbb3da371cff1085e59d34471cec817ed6aaf73eaad36a32850d5c"
+      ],
+      "expected": "DIRECT refused; U UNDEFINED (validity 2); INCOMPARABLE 0x0104 recorded; replay ADJUSTED 0x0302"
+    },
+    "D": {
+      "observation": "0xaafb9f3377e71ee6d48ebfbf3f6ee44793cd52d044feb09649d3b84c3c328647",
+      "recomputations": [
+        "0x2c9e8e3e0f3fdbc0812814bcca28d0b0a7ac1255ef7cc43a976aa13eacb462a5",
+        "0x79732bd78bd88216c34a0d405f6e81dfe70aa8a8196811f246d76b59213eab7f",
+        "0xd9ebe86c26969d543a4ce284560281c0d6123699129d35586f9598b61ec477a0"
+      ],
+      "observationStatusAfter": "1",
+      "expected": "three attestations; observation stays RECORDED (1) with its original commitments"
+    },
+    "E": {
+      "observations": [
+        "0xea8494ff2ab2806edaf7f0cbff280c214e1649a33811f0d67d7cacd77708fea8",
+        "0xc30db989d90be35fda3a885d86bddf4bf009fec8c88e132c2f332c09a94ae706",
+        "0x3eba3e5c2d5e9db1bf36e617286f097366e18f0478df50412d60ca92890e50e3"
+      ],
+      "comparisons": [
+        "0xaa6bb832266a85fe92b37567a1e6b5aa20af38831d20054ee853b873c855307a",
+        "0x8e8722ff2f82915ccce33090ef07a47d9ca203de20c2afca75e73e91e53b3751"
+      ],
+      "decomposition": {
+        "raw0": 1500000,
+        "raw1": 1250000,
+        "rawDelta": -250000,
+        "within": 500000,
+        "composition": -750000,
+        "standard0": 1000000,
+        "standard1": 1500000,
+        "standardDelta": 500000,
+        "missingStrata": []
+      },
+      "onchainHRoleGivenTask": {
+        "verdict": "3",
+        "reasonCode": "769",
+        "delta": "500000"
+      },
+      "expected": "raw -250000, within +500000, composition -750000, standardized +500000 (ADJUSTED 0x0301); gamma INSUFFICIENT 0x0202"
+    },
+    "F": {
+      "series": "0x6a2c734b52da18cec92dc0bf6743eae7c168b7e65f635c2962fba4d8dd0626d6",
+      "observations": [
+        "0xad132c02cb4f2be8dfc162f86620afb34f6874598728e10670f767c38e8837f2",
+        "0xb2714413772a88d844958dc68d5b867354b992c17a6d80185ee1458fd10749ed"
+      ],
+      "comparison": "0xd79766324c54365295e1aeaf108382b1fac07cd8e14a187b5d87c2c0209ff248",
+      "comparisonState": {
+        "afterRecord": "1",
+        "afterObjection": "1",
+        "afterWithdraw": "2"
+      },
+      "expected": "CURRENT (1) after record and after the objection; STALE (2) after withdrawal"
+    }
+  },
+  "pending": [],
+  "measureId": "0xd9441bb09c4da167ca991fddd8746e093e0227633ae15149de79b33290bbc968",
+  "swarms": {
+    "alpha": "0x10ce9687e3a80b2dc98cbe1150052d2cef860c900fe34fa6b55593ae5e6e87d0",
+    "beta": "0xe1948dc4952531fe83140b27bbd03ef8ebb6bf59309d4f2b7134b4f1585ce3e1"
+  }
+}
