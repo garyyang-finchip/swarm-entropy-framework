@@ -16,7 +16,7 @@ python3 -I clients/python/sef_recompute.py vectors assets/erc-9999/vectors/math-
 
 ## 2. Magicians thread
 
-Post `docs/magicians-post.md` in the ERCs category. Send the topic URL back; it becomes `discussions-to` in the ERC text (repository and filing package), replacing `https://ethereum-magicians.org/t/placeholder`.
+Post `docs/magicians-post.md` in the ERCs category. Send the topic URL back; it becomes `discussions-to` in the ERC text (repository and filing package), replacing `https://ethereum-magicians.org/t/placeholder`. Done 2026-12-19: topic 30836, PR #2399.
 
 ## 3. Fork branch and PR
 

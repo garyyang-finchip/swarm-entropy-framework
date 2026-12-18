@@ -3,7 +3,8 @@
 Reproducible entropy measurements and comparison rules for swarm organization, diversity and information propagation.
 
 - ERC draft: [`ERCS/erc-9999.md`](ERCS/erc-9999.md) (placeholder number until the editors assign one)
-- Discussion: Ethereum Magicians thread (link to be added after posting)
+- Discussion: [Ethereum Magicians topic 30836](https://ethereum-magicians.org/t/draft-erc-swarm-entropy-framework-reproducible-entropy-measurements-and-comparison-rules-for-swarm-organization-diversity-and-information-propagation/30836)
+- Filing: [ethereum/ERCs PR #2399](https://github.com/ethereum/ERCs/pull/2399)
 - Requires: ERC-165, ERC-8447 (native subjects are ERC-8447 swarms). ERC-8490 maintenance cycles and ERC-8489 information-flow records are reached through typed evidence references, not dependencies.
 
 ## What it is

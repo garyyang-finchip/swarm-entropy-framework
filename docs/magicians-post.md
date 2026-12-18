@@ -9,7 +9,7 @@
 **Swarm Entropy Framework (SEF)** defines a registry and a measurement format for comparing how swarms allocate work, maintain diversity and propagate information. Each observation binds a versioned measurement rule to a specific scope, time window and evidence set. Comparisons identify which quantities can be compared directly, which require a declared adjustment and which lack sufficient evidence. Changes in entropy, related interventions and task outcomes are reported separately.
 
 - Draft text and reference implementation: https://github.com/garyyang-finchip/swarm-entropy-framework
-- ethereum/ERCs PR: (to be added after filing)
+- ethereum/ERCs PR: https://github.com/ethereum/ERCs/pull/2399
 - Requires: ERC-165, ERC-8447. ERC-8490 maintenance cycles and ERC-8489 information-flow records are reached through typed evidence references; they are not dependencies.
 
 **Why a measurement layer.** The same organizational entropy reading can correspond to completely different divisions of labour and propagation outcomes. Eight items split four to one role and four to another have the same role entropy whether every item went to the right role or every item went to the wrong one; a swarm in which one agent does everything has zero allocation entropy; a group whose task mix shifted toward routine work shows a lower conditional entropy without having organized anything better. SEF lets two mutually distrusting implementations recover the observed objects and their joint distribution, decide item by item whether two observations support a stated conclusion, and recognize an apparent entropy decrease that is really a change of task composition.
