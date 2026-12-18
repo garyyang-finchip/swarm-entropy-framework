@@ -2,7 +2,7 @@
   "network": "hardhat",
   "chainId": 31337,
   "synthetic": true,
-  "note": "Counts are the synthetic fixtures of assets/erc-9999/examples; they do not describe real AI behaviour. Only the transactions listed here are on-chain evidence.",
+  "note": "Counts are the synthetic fixtures of assets/erc-8568/examples; they do not describe real AI behaviour. Only the transactions listed here are on-chain evidence.",
   "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
   "contracts": {
     "swarmRegistry8447": {
@@ -30,7 +30,7 @@
     {
       "case": "setup",
       "label": "registerMeasure (reference measure)",
-      "hash": "0xf927b3533bb23852de158f3dd519f94e3b470a3bab8115422079aaa3cce0bea1",
+      "hash": "0x7139f5f861284ce23efe2a21840e3498095daa3b326bc518646914942325855c",
       "block": 9,
       "gasUsed": "1097553",
       "status": 1
@@ -158,15 +158,15 @@
     {
       "case": "B",
       "label": "8490 report cycle (layer 1 clean)",
-      "hash": "0x73590f3b843c714343d1604d4e177f924ee8a2d18abcb388bb6a9fcb2008265e",
+      "hash": "0x5221e57fd996ee2fdbdb24a69668ae9511f79e2163cc0111787215faea288b57",
       "block": 26,
-      "gasUsed": "119490",
+      "gasUsed": "119466",
       "status": 1
     },
     {
       "case": "B",
       "label": "openSeries beta/full (case B)",
-      "hash": "0x9f8f450785319dfaf8e6b1cd7ac4916baec12aeed632d7893243155838d1cf52",
+      "hash": "0xb48fe4e267227ff33e00a2ff118035ef6a46c2c8ee958d9b337a2ae010443615",
       "block": 27,
       "gasUsed": "263503",
       "status": 1
@@ -174,7 +174,7 @@
     {
       "case": "B",
       "label": "record case-b-before",
-      "hash": "0x3747838d0fb1040c17fdb4cb8e8533f1f0e752c4ba1a83e7daca631a4b70654d",
+      "hash": "0xf06534b35f3ea30a6e160aab962f65a7bd3f3b53676c4fd66954a8f5d5eae6ac",
       "block": 28,
       "gasUsed": "879571",
       "status": 1
@@ -182,7 +182,7 @@
     {
       "case": "B",
       "label": "record case-b-after",
-      "hash": "0xa1b012be25ad755cf7fee4536eba07a42cdd1e076f68331f037a0c105a1d2e5f",
+      "hash": "0x5df44fb982f6010d447c2479ce561481958504dbbff6f57955b3714ad8fbe27f",
       "block": 29,
       "gasUsed": "862471",
       "status": 1
@@ -190,7 +190,7 @@
     {
       "case": "B",
       "label": "associate maintenance cycle with case-b-after",
-      "hash": "0xff2aa743f585c77263bc178264989f78c347ab85fdbb9e2fbce7498dac9a7beb",
+      "hash": "0x5888880c63f389c184a48ba334920c065108fd544e3219886e060fafe1961d86",
       "block": 30,
       "gasUsed": "245990",
       "status": 1
@@ -198,7 +198,7 @@
     {
       "case": "B",
       "label": "recordComparison B: before vs after across the maintenance window",
-      "hash": "0x4762331273596fa350ee706a27b8c58fbf6c4c40c33ce0f0ff4df55b9ff0d680",
+      "hash": "0x129d5e4a8a1539ac8a3fb917423d3b7fc8c178de417c5ff6ae0b3e6b1b6b1a04",
       "block": 31,
       "gasUsed": "1073669",
       "status": 1
@@ -206,7 +206,7 @@
     {
       "case": "B",
       "label": "annotate comparison as confounded",
-      "hash": "0xabb17f9791d8f8ab6815ec717086f0f72fe4d0fa96c12cfd7514848b4953e1fc",
+      "hash": "0x6cbc9b1ab3d3428792d52fb09287f2f01a3d71d9671b0af7442fc5d305d68e3b",
       "block": 32,
       "gasUsed": "143612",
       "status": 1
@@ -214,7 +214,7 @@
     {
       "case": "C",
       "label": "openSeries alpha/task-1 child",
-      "hash": "0xdf1d977abe2f29bf950015f9984d4aa128593632868ea69081760466b2fdf198",
+      "hash": "0x1946af508372fe62478ba867ce5863eb2a28c9140c8ce399c2c626339144d6c9",
       "block": 33,
       "gasUsed": "313154",
       "status": 1
@@ -222,7 +222,7 @@
     {
       "case": "C",
       "label": "record case-c-child-task1",
-      "hash": "0xba05d02bd6e848af2eaa1b1ea069e1550d8b8025dd98af65f5b4c92c5e4cfd80",
+      "hash": "0x9e4017a47b731c6ebdfb1f1f3e227c2ce6ce810a4ab634670dbd2ab1e01ee7c1",
       "block": 34,
       "gasUsed": "871140",
       "status": 1
@@ -230,7 +230,7 @@
     {
       "case": "C",
       "label": "recordComparison C: parent vs child (INCOMPARABLE)",
-      "hash": "0x0d30a583a8bb2eb9d3779fb0cf34cd0f9964622aa4664ef3491e3ba4e02ed986",
+      "hash": "0x238cff138f7b76c243135d404c359dd34bfcc995dcdd14c6f76b687af5c0ff89",
       "block": 35,
       "gasUsed": "696039",
       "status": 1
@@ -238,7 +238,7 @@
     {
       "case": "C",
       "label": "openSeries alpha/retained-group replay",
-      "hash": "0x3c4a100dd9329f5df66bdc20021a5fe020f5edf57ccd172955c427184b8422ca",
+      "hash": "0xc7e7aeb0ce4ec09d016c8ff4b4af600d363e807456374e67f7429e9270036a03",
       "block": 36,
       "gasUsed": "313166",
       "status": 1
@@ -246,7 +246,7 @@
     {
       "case": "C",
       "label": "record case-c-replay-before",
-      "hash": "0x8c802808637faab361eafae5418db9cff95813c1330b46ffc0654257dbc9c2b6",
+      "hash": "0xf7c2ae1dac4b8ae7488415b905a9aa72e774134e63dd82609e5c675fde81d4de",
       "block": 37,
       "gasUsed": "879547",
       "status": 1
@@ -254,7 +254,7 @@
     {
       "case": "C",
       "label": "record case-c-replay-after",
-      "hash": "0x87da3da69997ebe9b245dcd6c76fb30a117f0c19c6b4719417807ec0191f2584",
+      "hash": "0xff708bee0cdbd3577c798af86a8fa165c6a3bc4a3a62ce7e4c36190853c45fe1",
       "block": 38,
       "gasUsed": "862435",
       "status": 1
@@ -262,7 +262,7 @@
     {
       "case": "C",
       "label": "recordComparison C: replay before vs after (ADJUSTED)",
-      "hash": "0xbc2119c113f4183afa165bf895090f9b320d7c37ca4a8fdcf64f8fa1994f61a5",
+      "hash": "0x7840a98e968d4eb502e40b11846d87af6a23df5c4512e0e141611c47a4d0f043",
       "block": 39,
       "gasUsed": "1095675",
       "status": 1
@@ -270,7 +270,7 @@
     {
       "case": "D",
       "label": "openSeries alpha/case D",
-      "hash": "0xf39134ca0378c2f1a7651b95c34a58c480eab268c8044c853afe1deee031a94c",
+      "hash": "0x8cd315736f69cc9cd9b5443c586e96f0f6d96d45ad9c32d649574629e74796e0",
       "block": 40,
       "gasUsed": "263491",
       "status": 1
@@ -278,7 +278,7 @@
     {
       "case": "D",
       "label": "record case-d (alpha fixture)",
-      "hash": "0xaeeda0276ece1cf6cb68c360e3ad8e1572ff58cab666422ac463c53aaf6913a0",
+      "hash": "0xeee6903028019d965c5cfd1e6318fc4eda8159e0bf3469f60dd520dffe21f649",
       "block": 41,
       "gasUsed": "879727",
       "status": 1
@@ -286,7 +286,7 @@
     {
       "case": "D",
       "label": "attestRecomputation MATCH (from counts)",
-      "hash": "0x2ac579ef922cc0e964dd3fb80f043b10b28fc1052f21f6b06c8134f5deba8607",
+      "hash": "0x674f904b31d4bd31a9b89605068cfa5bfbf7855f013c79ff1527d5fc7421ad76",
       "block": 42,
       "gasUsed": "186617",
       "status": 1
@@ -294,7 +294,7 @@
     {
       "case": "D",
       "label": "attestRecomputation DIVERGENT (one cell changed)",
-      "hash": "0xf3a55b8a200de354ecf268a430b04fdc4720b85ea23098d0bd188125175dc4d0",
+      "hash": "0x7ba365ef9a79428642d91781bc5e437b12092bf59a1519ddcdad2f7f45672452",
       "block": 43,
       "gasUsed": "677574",
       "status": 1
@@ -302,7 +302,7 @@
     {
       "case": "D",
       "label": "attestRecomputation MATERIAL_UNAVAILABLE",
-      "hash": "0xa4d5a33dfb62729401def9f9babf13072157e80a868bf6eb6759ce77930e536d",
+      "hash": "0x3f9e9be6c843ebf50ccfb9ed82e916ca002f5375d02bf25b632becdb60075bf5",
       "block": 44,
       "gasUsed": "125765",
       "status": 1
@@ -310,7 +310,7 @@
     {
       "case": "E",
       "label": "openSeries alpha/case E",
-      "hash": "0x6999a5969f4149c0fe4f47473e4717b3a3d3aa8f63ddf72a78393b6c25888af6",
+      "hash": "0x0f833206bebf45f386e30599b74ae4aae2485c38a3a0ab0b6aaa15d864ed0618",
       "block": 45,
       "gasUsed": "263503",
       "status": 1
@@ -318,7 +318,7 @@
     {
       "case": "E",
       "label": "openSeries beta/case E",
-      "hash": "0xd3a77f4f196a5859ddd99aa5803cc64df51aee2639e4fa0ce23358ba31154dcb",
+      "hash": "0xd8a7b6bb6b0a055ed08093902436569d42d2ad17217bac17136723222700008a",
       "block": 46,
       "gasUsed": "263503",
       "status": 1
@@ -326,7 +326,7 @@
     {
       "case": "E",
       "label": "record case-e-swarm-alpha",
-      "hash": "0xe5e210a21f76e39c196b3f958ebc1b60257fa89d491c27d10e762d3b7580dd1e",
+      "hash": "0x28eccbd0d5b6679da3caeb1b79c2cf9cdc3b75de3e23fbb6e938a93009a41389",
       "block": 47,
       "gasUsed": "879703",
       "status": 1
@@ -334,7 +334,7 @@
     {
       "case": "E",
       "label": "record case-e-swarm-beta",
-      "hash": "0x9381c141dc5d4cd71f3da44c15c891b2825654612334d2c204d362e0f28ee719",
+      "hash": "0x063094855131e69a0156daa0960b5bb0cf884147f23793519f14a485b998341d",
       "block": 48,
       "gasUsed": "879727",
       "status": 1
@@ -342,7 +342,7 @@
     {
       "case": "E",
       "label": "record case-e-swarm-gamma",
-      "hash": "0xc19dba679c02a0868b27d2af90711e87b28a8eb831aabdac054dc67be2dc5c5c",
+      "hash": "0x857c722ba7a2120e1f8070232dcbc676626fdf39c9b09d16734cd932a2b9c78e",
       "block": 49,
       "gasUsed": "854160",
       "status": 1
@@ -350,7 +350,7 @@
     {
       "case": "E",
       "label": "recordComparison E: alpha vs beta standardized",
-      "hash": "0xd2409483274f562b02bb36815fda7784b571a8cb337a37f013b58ae0c6b6ed56",
+      "hash": "0x497d5d1e10697bd552ab499ec60e4540363d099e9b9c7d2dbb511374121c1059",
       "block": 50,
       "gasUsed": "1178078",
       "status": 1
@@ -358,7 +358,7 @@
     {
       "case": "E",
       "label": "recordComparison E: alpha vs gamma (missing stratum)",
-      "hash": "0x0c79d25bfd1d9b7dfe014660d7516a8ebacf2e4c23664dbc31f854e6773a63e0",
+      "hash": "0x6e1019e49e2a545d8077baf366f24a4755b8527bbbaccd9e92614abebdb5a52d",
       "block": 51,
       "gasUsed": "1158363",
       "status": 1
@@ -366,7 +366,7 @@
     {
       "case": "F",
       "label": "openSeries beta/case F",
-      "hash": "0xaff92c3e950bd2a226a88266888cbb737a3379b4ded948801af85330b147a1ec",
+      "hash": "0x953c85cf29170124dec94f54317ecc0a68d86230f6fa51491929a6138100b18f",
       "block": 52,
       "gasUsed": "263503",
       "status": 1
@@ -374,7 +374,7 @@
     {
       "case": "F",
       "label": "record case-f-all-old",
-      "hash": "0x56a64ddb747b244008696557e25cf29dbde81a1b6be051cc17ca93de3df8fc2f",
+      "hash": "0x85cfaff6437884b7ee0a26716fa583461b74011b2c05d9ebc54fbc1c730565a2",
       "block": 53,
       "gasUsed": "879547",
       "status": 1

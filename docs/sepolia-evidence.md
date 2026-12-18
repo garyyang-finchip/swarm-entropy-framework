@@ -16,7 +16,7 @@ npx hardhat run scripts/evidence-run.ts --network sepolia
 
 ## What the record will contain (per transaction)
 
-`deployments/sepolia.json`: chain id, deployer, every contract address with its source (live or vendored), every transaction with case, label, hash, block, gas and status, the swarm identifiers, the measure identifier, and per case the expected result next to the value read back from the registry (the local rehearsal has the same structure). All counts are the synthetic fixtures of `assets/erc-9999/examples` and are declared as such in the record; they are not measurements of real AI behaviour.
+`deployments/sepolia.json`: chain id, deployer, every contract address with its source (live or vendored), every transaction with case, label, hash, block, gas and status, the swarm identifiers, the measure identifier, and per case the expected result next to the value read back from the registry (the local rehearsal has the same structure). All counts are the synthetic fixtures of `assets/erc-8568/examples` and are declared as such in the record; they are not measurements of real AI behaviour.
 
 ## Pending items
 

@@ -9,7 +9,7 @@ import { coder, tag, b32, deploySEF, deploySwarmRegistry8447, deployMeditation84
          seriesInput, subjectNative, observationInput, Role, Verdict, DeltaValidity, Validity, Level, Outcome, ObsStatus, CmpState, REASON, chainId, parseEvent, metricCmp, directAll } from "./helpers";
 import { recompute, compare, jcs } from "../clients/ts/sef-recompute";
 
-const EX = path.join(__dirname, "..", "assets", "erc-9999", "examples");
+const EX = path.join(__dirname, "..", "assets", "erc-8568", "examples");
 const load = (f: string) => JSON.parse(fs.readFileSync(path.join(EX, f), "utf8"));
 const DESCRIPTOR = load("measure-reference-v1.json");
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: CC0-1.0
 """Builds the ethereum/ERCs filing package under ercs-pr-package/ from the repository sources,
-and refreshes the repository's own assets/erc-9999/contracts and clients copies.
+and refreshes the repository's own assets/erc-8568/contracts and clients copies.
 
-  python3 scripts/make-filing-package.py                 # placeholder 9999
-  python3 scripts/make-filing-package.py --number 8600   # renamed package after number assignment
-  python3 scripts/make-filing-package.py --number 8600 --discussions-to https://ethereum-magicians.org/t/erc-8600-swarm-entropy-framework/NNNNN
+  python3 scripts/make-filing-package.py                 # ERC-8568 (the assigned number; the sources carry it)
+  python3 scripts/make-filing-package.py --number N      # package under another number, e.g. for a dry run
+  python3 scripts/make-filing-package.py --discussions-to <url>
 """
 import argparse
 import os
@@ -14,6 +14,7 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SOURCE_NUMBER = 8568  # the number the sources are written under
 
 CONTRACT_FILES = [
     "SEFTypes.sol", "SEFErrors.sol", "SEFMeasureRegistry.sol", "SwarmEntropyRegistry.sol",
@@ -30,9 +31,9 @@ def copy(src, dst):
 
 
 def rename_text(text, number, discussions_to):
-    if number != 9999:
-        text = re.sub(r"^eip: 9999$", f"eip: {number}", text, flags=re.M)
-        text = text.replace("../assets/eip-9999/", f"../assets/eip-{number}/")
+    if number != SOURCE_NUMBER:
+        text = re.sub(r"^eip: %d$" % SOURCE_NUMBER, f"eip: {number}", text, flags=re.M)
+        text = text.replace(f"../assets/eip-{SOURCE_NUMBER}/", f"../assets/eip-{number}/")
     if discussions_to:
         text = re.sub(r"^discussions-to: .*$", f"discussions-to: {discussions_to}", text, flags=re.M)
     return text
@@ -53,11 +54,11 @@ def check_ascii_only_non_cjk(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--number", type=int, default=9999)
+    ap.add_argument("--number", type=int, default=SOURCE_NUMBER)
     ap.add_argument("--discussions-to", default=None)
     args = ap.parse_args()
     n = args.number
-    src_assets = os.path.join(ROOT, "assets", "erc-9999")
+    src_assets = os.path.join(ROOT, "assets", f"erc-{SOURCE_NUMBER}")
     # 1. refresh the repository's own asset copies of contracts and clients
     for rel in CONTRACT_FILES:
         copy(os.path.join(ROOT, "contracts", rel), os.path.join(src_assets, "contracts", rel))
@@ -67,7 +68,7 @@ def main():
     out = os.path.join(ROOT, "ercs-pr-package")
     if os.path.isdir(out):
         shutil.rmtree(out)
-    with open(os.path.join(ROOT, "ERCS", "erc-9999.md"), "r", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "ERCS", f"erc-{SOURCE_NUMBER}.md"), "r", encoding="utf-8") as f:
         erc = rename_text(f.read(), n, args.discussions_to)
     erc_path = os.path.join(out, "ERCS", f"erc-{n}.md")
     os.makedirs(os.path.dirname(erc_path), exist_ok=True)

@@ -1,9 +1,9 @@
-# Swarm Entropy Framework (SEF)
+# ERC-8568: Swarm Entropy Framework (SEF)
 
 Reproducible entropy measurements and comparison rules for swarm organization, diversity and information propagation.
 
-- ERC draft: [`ERCS/erc-9999.md`](ERCS/erc-9999.md) (placeholder number until the editors assign one)
-- Discussion: [Ethereum Magicians topic 30836](https://ethereum-magicians.org/t/draft-erc-swarm-entropy-framework-reproducible-entropy-measurements-and-comparison-rules-for-swarm-organization-diversity-and-information-propagation/30836)
+- ERC draft: [`ERCS/erc-8568.md`](ERCS/erc-8568.md) (number ERC-8568 assigned on PR #2399, 2026-12-19)
+- Discussion: [Ethereum Magicians topic 30836](https://ethereum-magicians.org/t/erc-8568-swarm-entropy-framework/30836)
 - Filing: [ethereum/ERCs PR #2399](https://github.com/ethereum/ERCs/pull/2399)
 - Requires: ERC-165, ERC-8447 (native subjects are ERC-8447 swarms). ERC-8490 maintenance cycles and ERC-8489 information-flow records are reached through typed evidence references, not dependencies.
 
@@ -16,8 +16,8 @@ Counts are primary and everything else is recomputable; an entropy change proves
 ## Layout
 
 ```
-ERCS/erc-9999.md                     the ERC text
-assets/erc-9999/
+ERCS/erc-8568.md                     the ERC text
+assets/erc-8568/
   contracts/                         SEFMeasureRegistry, SwarmEntropyRegistry, SEFTypes, SEFErrors, interfaces/, upstream/erc8447 (vendored interface)
   clients/python/sef_recompute.py    recomputation client A (40-digit decimal arithmetic, eth-abi + pycryptodome)
   clients/ts/sef-recompute.ts        recomputation client B (IEEE doubles, ethers v6) — independent of A
@@ -30,7 +30,7 @@ scripts/                             example generator, encoding-vector generato
 docs/                                design notes, Magicians first post, filing steps, Sepolia evidence
 ```
 
-`assets/erc-9999/contracts` is the filing copy of `contracts/` without the test fixtures; `scripts/make-filing-package.py` rebuilds `ercs-pr-package/` from the sources.
+`assets/erc-8568/contracts` is the filing copy of `contracts/` without the test fixtures; `scripts/make-filing-package.py` rebuilds `ercs-pr-package/` from the sources.
 
 ## Reproduce
 
@@ -38,16 +38,16 @@ docs/                                design notes, Magicians first post, filing 
 npm install                                   # Hardhat 2, ethers v6, solc-js 0.8.28 (no compiler download needed)
 npx hardhat test                              # 26 tests, cases A-F against the vendored ERC-8447 / ERC-8490 registries
 pip install eth-abi pycryptodome
-python3 -I clients/python/sef_recompute.py vectors assets/erc-9999/vectors/math-vectors.json      # 90 checks
-npx ts-node --transpile-only clients/ts/sef-recompute.ts vectors assets/erc-9999/vectors/math-vectors.json
+python3 -I clients/python/sef_recompute.py vectors assets/erc-8568/vectors/math-vectors.json      # 90 checks
+npx ts-node --transpile-only clients/ts/sef-recompute.ts vectors assets/erc-8568/vectors/math-vectors.json
 python3 -I scripts/check-encoding-vectors.py  # Python re-derives every byte-level vector the TypeScript client wrote
 ```
 
 Recompute an observation and compare two:
 
 ```bash
-M=assets/erc-9999/examples/measure-reference-v1.json
-E=assets/erc-9999/examples
+M=assets/erc-8568/examples/measure-reference-v1.json
+E=assets/erc-8568/examples
 python3 -I clients/python/sef_recompute.py recompute --measure $M --manifest $E/case-e-swarm-alpha.json
 npx ts-node --transpile-only clients/ts/sef-recompute.ts compare --measure $M --left $E/case-e-swarm-alpha.json --right $E/case-e-swarm-beta.json --policy $E/policy-case-e-standardized.json
 ```

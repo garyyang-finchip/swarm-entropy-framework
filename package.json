@@ -5,8 +5,8 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "vectors:py": "python3 -I clients/python/sef_recompute.py vectors assets/erc-9999/vectors/math-vectors.json",
-    "vectors:ts": "ts-node --transpile-only clients/ts/sef-recompute.ts vectors assets/erc-9999/vectors/math-vectors.json",
+    "vectors:py": "python3 -I clients/python/sef_recompute.py vectors assets/erc-8568/vectors/math-vectors.json",
+    "vectors:ts": "ts-node --transpile-only clients/ts/sef-recompute.ts vectors assets/erc-8568/vectors/math-vectors.json",
     "vectors:encoding": "ts-node --transpile-only scripts/make-encoding-vectors.ts && python3 -I scripts/check-encoding-vectors.py",
     "examples": "python3 -I scripts/make-examples.py",
     "filing": "python3 -I scripts/make-filing-package.py",

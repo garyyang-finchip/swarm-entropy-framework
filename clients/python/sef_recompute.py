@@ -14,7 +14,7 @@ All entropies are computed in base 2 from integer counts with the convention 0 l
 nearest integer, ties to even. Differences are quantized after the unrounded subtraction.
 
 This client is independent of the TypeScript client: it shares no code with it. Both must agree
-on every vector in assets/erc-9999/vectors/.
+on every vector in assets/erc-8568/vectors/.
 
 Usage:
   sef_recompute.py vectors   <math-vectors.json>

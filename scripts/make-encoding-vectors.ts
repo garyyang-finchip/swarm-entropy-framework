@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: CC0-1.0
-// Writes assets/erc-9999/vectors/encoding-vectors.json from the example manifests through the TypeScript client.
+// Writes assets/erc-8568/vectors/encoding-vectors.json from the example manifests through the TypeScript client.
 // The Python client re-derives every entry (scripts/check-encoding-vectors.py); the Hardhat tests re-derive the on-chain ids.
 import * as fs from "fs";
 import * as path from "path";
 import { recompute, measureId, tag, tableHash, countsCommitment, evidenceCommitment } from "../clients/ts/sef-recompute";
 
-const EX = path.join(__dirname, "..", "assets", "erc-9999", "examples");
+const EX = path.join(__dirname, "..", "assets", "erc-8568", "examples");
 const load = (f: string) => JSON.parse(fs.readFileSync(path.join(EX, f), "utf8"));
 const descriptor = load("measure-reference-v1.json");
 const manifests = fs.readdirSync(EX).filter((f) => f.startsWith("case-")).sort();
@@ -31,5 +31,5 @@ const out = {
     axisOrderSwapped: { base: "case-e-swarm-alpha.json", change: "role labels reversed with the columns", countsCommitment: (() => { const m = load("case-e-swarm-alpha.json"); m.axes.role = [...m.axes.role].reverse(); m.tables[0].counts = m.tables[0].counts.map((r: number[]) => [...r].reverse()); return recompute(descriptor, m).countsCommitment; })() },
   },
 };
-fs.writeFileSync(path.join(__dirname, "..", "assets", "erc-9999", "vectors", "encoding-vectors.json"), JSON.stringify(out, null, 2) + "\n");
+fs.writeFileSync(path.join(__dirname, "..", "assets", "erc-8568", "vectors", "encoding-vectors.json"), JSON.stringify(out, null, 2) + "\n");
 console.log("wrote encoding-vectors.json with", entries.length, "manifests");

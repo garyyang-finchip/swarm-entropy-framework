@@ -7,7 +7,7 @@ import * as path from "path";
 import { coder, tag, TYPE, Unit, deploySEF, referenceMeasureInput, REFERENCE_MEASURE_ID, seriesInput, subjectExternal, observationInput, chainId } from "./helpers";
 import { measureId as clientMeasureId, recompute } from "../clients/ts/sef-recompute";
 
-const EX = path.join(__dirname, "..", "assets", "erc-9999", "examples");
+const EX = path.join(__dirname, "..", "assets", "erc-8568", "examples");
 const load = (f: string) => JSON.parse(fs.readFileSync(path.join(EX, f), "utf8"));
 
 describe("Measures and identifiers", () => {
@@ -93,8 +93,8 @@ describe("Measures and identifiers", () => {
     expect(await registry.supportsInterface("0x01ffc9a7")).to.equal(true);
     expect(await registry.supportsInterface("0xffffffff")).to.equal(false);
     const out = { ISEFMeasureRegistry: mId, ISwarmEntropyRegistry: rId, note: "ERC-165 identifiers computed from the interface ABIs; verified against supportsInterface of the reference deployment" };
-    fs.mkdirSync(path.join(__dirname, "..", "assets", "erc-9999", "vectors"), { recursive: true });
-    fs.writeFileSync(path.join(__dirname, "..", "assets", "erc-9999", "vectors", "interface-ids.json"), JSON.stringify(out, null, 2) + "\n");
+    fs.mkdirSync(path.join(__dirname, "..", "assets", "erc-8568", "vectors"), { recursive: true });
+    fs.writeFileSync(path.join(__dirname, "..", "assets", "erc-8568", "vectors", "interface-ids.json"), JSON.stringify(out, null, 2) + "\n");
   });
 
   it("refuses a registry address without code", async () => {

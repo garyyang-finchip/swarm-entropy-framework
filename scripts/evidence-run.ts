@@ -11,7 +11,7 @@
 //   MEDITATION_REGISTRY_8490  address of a live ERC-8490 registry; otherwise the vendored reference registry is deployed.
 //
 // Every transaction is recorded in deployments/<network>.json with hash, block, gas and the case it belongs to; the
-// counts are the synthetic fixtures of assets/erc-9999/examples (declared as such in the record).
+// counts are the synthetic fixtures of assets/erc-8568/examples (declared as such in the record).
 import { ethers, network, artifacts } from "hardhat";
 import { keccak256, sha256, toUtf8Bytes, ZeroHash, ZeroAddress, zeroPadValue, toBeHex, AbiCoder, Contract } from "ethers";
 import * as fs from "fs";
@@ -21,13 +21,13 @@ import { recompute, compare, jcs } from "../clients/ts/sef-recompute";
 const coder = AbiCoder.defaultAbiCoder();
 const tag = (s: string) => keccak256(toUtf8Bytes(s));
 const b32 = (s: string) => keccak256(toUtf8Bytes(s));
-const EX = path.join(__dirname, "..", "assets", "erc-9999", "examples");
+const EX = path.join(__dirname, "..", "assets", "erc-8568", "examples");
 const load = (f: string) => JSON.parse(fs.readFileSync(path.join(EX, f), "utf8"));
 const DESCRIPTOR = load("measure-reference-v1.json");
 const ROLE_WORKER = tag("sai.role.worker");
 const CHARTER = b32("charter:sef-evidence:v1");
 
-const record: any = { network: network.name, chainId: 0, synthetic: true, note: "Counts are the synthetic fixtures of assets/erc-9999/examples; they do not describe real AI behaviour. Only the transactions listed here are on-chain evidence.", deployer: "", contracts: {}, txs: [] as any[], cases: {} as any, pending: [] as string[] };
+const record: any = { network: network.name, chainId: 0, synthetic: true, note: "Counts are the synthetic fixtures of assets/erc-8568/examples; they do not describe real AI behaviour. Only the transactions listed here are on-chain evidence.", deployer: "", contracts: {}, txs: [] as any[], cases: {} as any, pending: [] as string[] };
 
 async function tx(label: string, caseId: string, p: Promise<any>) {
   const t = await p;
@@ -98,7 +98,7 @@ async function main() {
   record.contracts.SwarmEntropyRegistry = { address: await registry.getAddress() };
   console.log("SEFMeasureRegistry", await measures.getAddress(), "SwarmEntropyRegistry", await registry.getAddress());
 
-  const measureInput = { descriptorHash: "0xfe87bc4de1eeff756a2f3948ab37ae119436da9c6e635e6f697f0924010bbb77", descriptorURI: "https://github.com/garyyang-finchip/swarm-entropy-framework/blob/main/assets/erc-9999/examples/measure-reference-v1.json",
+  const measureInput = { descriptorHash: "0xfe87bc4de1eeff756a2f3948ab37ae119436da9c6e635e6f697f0924010bbb77", descriptorURI: "https://github.com/garyyang-finchip/swarm-entropy-framework/blob/main/assets/erc-8568/examples/measure-reference-v1.json",
     metrics: DESCRIPTOR.metrics.map((m: any) => ({ metricId: tag(m.id), algorithmId: tag(m.algorithm), unit: ({ MICROBIT: 0, PPM: 1, COUNT: 2, BYTES: 3, SECONDS: 4 } as any)[m.unit] })) };
   const measureId = await measures.measureIdOf(measureInput);
   await tx("registerMeasure (reference measure)", "setup", measures.registerMeasure(measureInput));

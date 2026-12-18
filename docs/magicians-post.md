@@ -1,6 +1,8 @@
 # Magicians first post (draft)
 
-**Title:** [DRAFT ERC] Swarm Entropy Framework — reproducible entropy measurements and comparison rules for swarm organization, diversity and information propagation
+**Title (after number assignment):** ERC-8568: Swarm Entropy Framework
+
+**Original title:** [DRAFT ERC] Swarm Entropy Framework — reproducible entropy measurements and comparison rules for swarm organization, diversity and information propagation
 
 **Category:** ERCs
 

@@ -34,7 +34,7 @@ export const REASON = { SCOPE_RULE_DIFFERS: 0x0104, NO_COMMON_STRATUM: 0x0202, V
 export const ROLE_WORKER = tag("sai.role.worker");
 export const DP = { ACTIVATE: 0, ABORT: 1, SUSPEND: 2, RESUME: 3, ADVANCE: 4, CONCLUDE: 5, DISSOLVE: 6, SUCCEED: 7, ADMIT: 8, REMOVE: 9, REINSTATE: 10, AMEND: 11, ATTACH: 12, DETACH: 13, SET_ACCOUNT: 14, REPRESENT: 15 };
 
-/** The reference measure of assets/erc-9999/examples/measure-reference-v1.json (14 metrics). */
+/** The reference measure of assets/erc-8568/examples/measure-reference-v1.json (14 metrics). */
 export const REFERENCE_METRICS = [
   ["sef:allocation/h-task/v1", "sef:joint-counts/v1", Unit.MICROBIT],
   ["sef:allocation/h-role/v1", "sef:joint-counts/v1", Unit.MICROBIT],
@@ -58,7 +58,7 @@ export const REFERENCE_MEASURE_ID = "0xd9441bb09c4da167ca991fddd8746e093e0227633
 export function referenceMeasureInput() {
   return {
     descriptorHash: REFERENCE_DESCRIPTOR_HASH,
-    descriptorURI: "https://github.com/garyyang-finchip/swarm-entropy-framework/blob/main/assets/erc-9999/examples/measure-reference-v1.json",
+    descriptorURI: "https://github.com/garyyang-finchip/swarm-entropy-framework/blob/main/assets/erc-8568/examples/measure-reference-v1.json",
     metrics: REFERENCE_METRICS.map(([id, algo, unit]) => ({ metricId: tag(id), algorithmId: tag(algo), unit })),
   };
 }

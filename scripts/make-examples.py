@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: CC0-1.0
-"""Writes the example observation manifests and comparison policies under assets/erc-9999/examples/.
+"""Writes the example observation manifests and comparison policies under assets/erc-8568/examples/.
 All counts are synthetic design fixtures (they are not measurements of any real swarm)."""
 import hashlib
 import json
@@ -8,7 +8,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "assets", "erc-9999", "examples")
+OUT = os.path.join(HERE, "..", "assets", "erc-8568", "examples")
 MEASURE_ID = "0xd9441bb09c4da167ca991fddd8746e093e0227633ae15149de79b33290bbc968"
 
 

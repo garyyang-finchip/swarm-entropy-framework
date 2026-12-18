@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: CC0-1.0
-"""Re-derives assets/erc-9999/vectors/encoding-vectors.json with the Python client and reports any difference."""
+"""Re-derives assets/erc-8568/vectors/encoding-vectors.json with the Python client and reports any difference."""
 import json
 import os
 import sys
@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "clients", "python"))
 import sef_recompute as sef  # noqa: E402
 
-ROOT = os.path.join(HERE, "..", "assets", "erc-9999")
+ROOT = os.path.join(HERE, "..", "assets", "erc-8568")
 vec = json.load(open(os.path.join(ROOT, "vectors", "encoding-vectors.json")))
 descriptor = json.load(open(os.path.join(ROOT, "examples", "measure-reference-v1.json")))
 fails = 0

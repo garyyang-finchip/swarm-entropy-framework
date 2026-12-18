@@ -5,7 +5,7 @@
  *
  * Independent of the Python client: different language, different arithmetic (IEEE doubles with
  * explicit tie handling instead of 40-digit decimals), different ABI/keccak library (ethers v6).
- * Both clients must agree on every vector under assets/erc-9999/vectors/.
+ * Both clients must agree on every vector under assets/erc-8568/vectors/.
  *
  * Commands:
  *   vectors    <math-vectors.json>
