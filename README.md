@@ -66,6 +66,8 @@ Sepolia (chain id 11155111), 2026-12-19, cases A-F run end to end, every expecte
 | ERC-8447 `SwarmRegistry` (vendored reference) | `0xc313f529fA79A76Fb150D924839EC946e5bAd9b6` |
 | ERC-8490 `AgentMeditationRegistry` (vendored reference) | `0xA44132798BFE5F665dB6D66868c3974aE918c6dF` |
 
+All eight deployed contracts are verified on Sourcify with an exact match (`deployments/sourcify.json`).
+
 Transactions, blocks, expected results next to the values read back, and the replay check: [`docs/sepolia-evidence.md`](docs/sepolia-evidence.md) and [`deployments/sepolia.json`](deployments/sepolia.json). The local rehearsal is `deployments/hardhat.json`.
 
 ## License

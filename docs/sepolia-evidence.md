@@ -114,6 +114,17 @@ SEF_SIM_PK=<any funded-account key for the replica> SEF_REPLAY=1 npx hardhat run
 npx ts-node --transpile-only scripts/make-sepolia-record.ts
 ```
 
-## Pending
+## Source verification
 
-- Source verification of the deployed contracts on Sourcify.
+All eight deployed contracts are verified on Sourcify with an exact match of both creation and runtime bytecode, metadata hash included (2026-12-19, compiler `0.8.28+commit.7893614a`, the standard JSON input of this repository's build). Record: [`deployments/sourcify.json`](../deployments/sourcify.json).
+
+| Contract | Address | Match | Source |
+|---|---|---|---|
+| `SpecValidator` | `0x0F8CEd55706B853766fD50d65149F935a7C80F4c` | exact_match (creation and runtime) | [Sourcify](https://repo.sourcify.dev/11155111/0x0F8CEd55706B853766fD50d65149F935a7C80F4c) |
+| `LifecycleLib` | `0x3e12Af38310ef23f3Ca272E0Ea55D2A3D3DC15cb` | exact_match (creation and runtime) | [Sourcify](https://repo.sourcify.dev/11155111/0x3e12Af38310ef23f3Ca272E0Ea55D2A3D3DC15cb) |
+| `MembershipLib` | `0x0efe312F6d528aF3B97f4eED9f7B012fb5f57518` | exact_match (creation and runtime) | [Sourcify](https://repo.sourcify.dev/11155111/0x0efe312F6d528aF3B97f4eED9f7B012fb5f57518) |
+| `ResourceLib` | `0x1dA31c5D0c552Ed52D73E83079894E089fE1f4c3` | exact_match (creation and runtime) | [Sourcify](https://repo.sourcify.dev/11155111/0x1dA31c5D0c552Ed52D73E83079894E089fE1f4c3) |
+| `SwarmRegistry` | `0xc313f529fA79A76Fb150D924839EC946e5bAd9b6` | exact_match (creation and runtime) | [Sourcify](https://repo.sourcify.dev/11155111/0xc313f529fA79A76Fb150D924839EC946e5bAd9b6) |
+| `AgentMeditationRegistry` | `0xA44132798BFE5F665dB6D66868c3974aE918c6dF` | exact_match (creation and runtime) | [Sourcify](https://repo.sourcify.dev/11155111/0xA44132798BFE5F665dB6D66868c3974aE918c6dF) |
+| `SEFMeasureRegistry` | `0x0a8453DE4807cD9Ca6e7D3bbc7f7ea8f00D01095` | exact_match (creation and runtime) | [Sourcify](https://repo.sourcify.dev/11155111/0x0a8453DE4807cD9Ca6e7D3bbc7f7ea8f00D01095) |
+| `SwarmEntropyRegistry` | `0xD8307D6e2473Ff12Fa6aDb67E0e06cd0f664922E` | exact_match (creation and runtime) | [Sourcify](https://repo.sourcify.dev/11155111/0xD8307D6e2473Ff12Fa6aDb67E0e06cd0f664922E) |

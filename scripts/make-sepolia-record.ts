@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Builds deployments/sepolia.json from the relay plan (deployments/relay/phase-3.json), what was observed on
-// Sepolia (deployments/relay/sepolia-observed.json) and the exact replay (deployments/relay/replay-report.json).
+// Sepolia (deployments/relay/sepolia-observed.json), the exact replay (deployments/relay/replay-report.json) and the
+// source verification (deployments/sourcify.json).
 // The read-backs are decoded from the replay, whose results are identical to Sepolia's by SHA-256.
 //
 //   npx ts-node --transpile-only scripts/make-sepolia-record.ts
@@ -118,7 +119,11 @@ const rec = {
       readBack: { comparisonState: cstate("F: comparisonState"), withdrawnObservation: observation("F: getObservation all-new") } },
   },
   txs,
-  pending: ["Source verification of the deployed contracts on Sourcify (not performed in this run)."],
+  sourceVerification: (() => {
+    const v = rd(path.join(ROOT, "deployments", "sourcify.json"));
+    return { service: v.service, compilerVersion: v.compilerVersion, record: "deployments/sourcify.json",
+      contracts: v.contracts.map((c: any) => ({ address: c.address, contract: c.contract.split(":")[1], match: c.match, view: c.view })) };
+  })(),
 };
 fs.writeFileSync(path.join(ROOT, "deployments", "sepolia.json"), JSON.stringify(rec, (_k, v) => (typeof v === "bigint" ? v.toString() : v), 2) + "\n");
 console.log(JSON.stringify({

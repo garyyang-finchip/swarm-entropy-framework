@@ -1299,7 +1299,59 @@
       "logsMatchReplay": true
     }
   ],
-  "pending": [
-    "Source verification of the deployed contracts on Sourcify (not performed in this run)."
-  ]
+  "sourceVerification": {
+    "service": "Sourcify",
+    "compilerVersion": "0.8.28+commit.7893614a",
+    "record": "deployments/sourcify.json",
+    "contracts": [
+      {
+        "address": "0x0F8CEd55706B853766fD50d65149F935a7C80F4c",
+        "contract": "SpecValidator",
+        "match": "exact_match",
+        "view": "https://repo.sourcify.dev/11155111/0x0F8CEd55706B853766fD50d65149F935a7C80F4c"
+      },
+      {
+        "address": "0x3e12Af38310ef23f3Ca272E0Ea55D2A3D3DC15cb",
+        "contract": "LifecycleLib",
+        "match": "exact_match",
+        "view": "https://repo.sourcify.dev/11155111/0x3e12Af38310ef23f3Ca272E0Ea55D2A3D3DC15cb"
+      },
+      {
+        "address": "0x0efe312F6d528aF3B97f4eED9f7B012fb5f57518",
+        "contract": "MembershipLib",
+        "match": "exact_match",
+        "view": "https://repo.sourcify.dev/11155111/0x0efe312F6d528aF3B97f4eED9f7B012fb5f57518"
+      },
+      {
+        "address": "0x1dA31c5D0c552Ed52D73E83079894E089fE1f4c3",
+        "contract": "ResourceLib",
+        "match": "exact_match",
+        "view": "https://repo.sourcify.dev/11155111/0x1dA31c5D0c552Ed52D73E83079894E089fE1f4c3"
+      },
+      {
+        "address": "0xc313f529fA79A76Fb150D924839EC946e5bAd9b6",
+        "contract": "SwarmRegistry",
+        "match": "exact_match",
+        "view": "https://repo.sourcify.dev/11155111/0xc313f529fA79A76Fb150D924839EC946e5bAd9b6"
+      },
+      {
+        "address": "0xA44132798BFE5F665dB6D66868c3974aE918c6dF",
+        "contract": "AgentMeditationRegistry",
+        "match": "exact_match",
+        "view": "https://repo.sourcify.dev/11155111/0xA44132798BFE5F665dB6D66868c3974aE918c6dF"
+      },
+      {
+        "address": "0x0a8453DE4807cD9Ca6e7D3bbc7f7ea8f00D01095",
+        "contract": "SEFMeasureRegistry",
+        "match": "exact_match",
+        "view": "https://repo.sourcify.dev/11155111/0x0a8453DE4807cD9Ca6e7D3bbc7f7ea8f00D01095"
+      },
+      {
+        "address": "0xD8307D6e2473Ff12Fa6aDb67E0e06cd0f664922E",
+        "contract": "SwarmEntropyRegistry",
+        "match": "exact_match",
+        "view": "https://repo.sourcify.dev/11155111/0xD8307D6e2473Ff12Fa6aDb67E0e06cd0f664922E"
+      }
+    ]
+  }
 }
