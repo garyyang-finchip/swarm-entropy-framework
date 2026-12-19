@@ -1,0 +1,600 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+  "deployer": "0xd05e8d04ab2AADe5B8787E7132fb7a983f3077E6",
+  "revision": 1,
+  "note": "Revision 1, observed on Sepolia through a browser relay on 2026-12-20. logsDigest = first 16 hex of SHA-256 over JSON.stringify of [[lowercase address, topics, data], ...] per receipt; read digests are full SHA-256 over the returned hex string; reads and probes are eth_call at block 12370973; probe data is the revert data (outcome revert) or the return data (outcome success).",
+  "txs": [
+    {
+      "nonce": 56,
+      "hash": "0x06a8ca887de93e59467e24414ecb1620fd91a903dae1d40e91e9543b452da859",
+      "block": 12370969,
+      "index": 60,
+      "gasUsed": 28290472,
+      "status": "0x1",
+      "logs": 0,
+      "logsDigest": "4f53cda18c2baa0c"
+    },
+    {
+      "nonce": 57,
+      "hash": "0x73a4abc5699f953ff41524bfac677a03f209ce0105b0c6d25759539070527ad2",
+      "block": 12370970,
+      "index": 176,
+      "gasUsed": 961503,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "7422b1f59d649e5d"
+    },
+    {
+      "nonce": 58,
+      "hash": "0x503612c0c0eb55b7490ee6b67a71ff5c82f0f4c9cd2ff0096eae619554284bf3",
+      "block": 12370970,
+      "index": 180,
+      "gasUsed": 3257575,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "d7132d5c095ce17a"
+    },
+    {
+      "nonce": 59,
+      "hash": "0x044afe24681ab5330c29ac885614e587885b5ba480a80f77730485d8be87bf0c",
+      "block": 12370970,
+      "index": 182,
+      "gasUsed": 3159655,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "ca8a76b46ea72598"
+    },
+    {
+      "nonce": 60,
+      "hash": "0x58c1ce7a94198bf4b9d8ddc0efa30db8173962e6ed8dc92bca97f4cbcc32d214",
+      "block": 12370970,
+      "index": 183,
+      "gasUsed": 3159691,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "1b382409ff2e0000"
+    },
+    {
+      "nonce": 61,
+      "hash": "0x555201eb1dc3b0c8fa74be1b4a38adb9e9654fef81fef1a564e228606b2c46aa",
+      "block": 12370970,
+      "index": 187,
+      "gasUsed": 4964015,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "ed24cc07cfc8520f"
+    },
+    {
+      "nonce": 62,
+      "hash": "0xe857587c0f1b69878180a18b3f4823ac186111074ffc7bb97ee4f5abe3d8948c",
+      "block": 12370970,
+      "index": 188,
+      "gasUsed": 4531147,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "44fc1b01fba8c90c"
+    },
+    {
+      "nonce": 63,
+      "hash": "0x799cfb6b244aa81fe2ed337990031fceb34fc9bb1735d41ea95f194d6d37a449",
+      "block": 12370970,
+      "index": 190,
+      "gasUsed": 961875,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "9c4a4a2f7e48e8b3"
+    },
+    {
+      "nonce": 64,
+      "hash": "0x2e8862990276e9fe9e195b197a0b6669fa20cab37e8e3ca254d973ac740fa83a",
+      "block": 12370971,
+      "index": 156,
+      "gasUsed": 3257575,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "8fea9c40cf071dd3"
+    },
+    {
+      "nonce": 65,
+      "hash": "0xe10e9337b90c70eb5e23fabd11d248615a89525e850f626c580b69b8745696da",
+      "block": 12370971,
+      "index": 160,
+      "gasUsed": 3159655,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "99998799de55e418"
+    },
+    {
+      "nonce": 66,
+      "hash": "0xf98c529a3ee093544b9cc58eea7b924120f4ab1080788632c7cc5a9b96e9e4a3",
+      "block": 12370971,
+      "index": 164,
+      "gasUsed": 1032106,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "817764d810457e29"
+    },
+    {
+      "nonce": 67,
+      "hash": "0x43fe1494b60cd4e8bf06933b60b20b34a6b386a9172a422a876942c5a0057f52",
+      "block": 12370971,
+      "index": 167,
+      "gasUsed": 4964015,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "479427300ede3cdc"
+    },
+    {
+      "nonce": 68,
+      "hash": "0xed5314b136dd74db7b51778c78d4e0044b4d62826529f77c77803489890d4f50",
+      "block": 12370971,
+      "index": 168,
+      "gasUsed": 577412,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "48164fe1ab8ed315"
+    },
+    {
+      "nonce": 69,
+      "hash": "0xcfe9a02d9de4b0da784566f38c4f12b9a216a91c92f775fdd483f1eb991cc665",
+      "block": 12370971,
+      "index": 169,
+      "gasUsed": 1187578,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "ea0b44bcba0d61aa"
+    },
+    {
+      "nonce": 70,
+      "hash": "0x7d0f27b4dc5885070f65c09fbd8f6c0a8081151fffc5a56c4f4a9737c7f9636b",
+      "block": 12370971,
+      "index": 170,
+      "gasUsed": 3249106,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "3e66d06eb45d2005"
+    },
+    {
+      "nonce": 71,
+      "hash": "0x312aeff6ea934b143a9a62f691e6568334d419cddab617f089b64a96854d3bf2",
+      "block": 12370971,
+      "index": 172,
+      "gasUsed": 2715519,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "c60bc3b7d570fb9c"
+    },
+    {
+      "nonce": 72,
+      "hash": "0x3bae4a7e95e9094da748ce32031ccb1c45ff542e01edba64730d1cf1f0b378c4",
+      "block": 12370971,
+      "index": 174,
+      "gasUsed": 1187590,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "d6ca54571f83a72f"
+    },
+    {
+      "nonce": 73,
+      "hash": "0x70e32366a90238e1603ade144f2ce6779b74a5cbde1de5891a0fd8659d3899a0",
+      "block": 12370971,
+      "index": 176,
+      "gasUsed": 3257551,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "1963d7ffd8bbf06b"
+    },
+    {
+      "nonce": 74,
+      "hash": "0x1f7059f9ee8628e7d0b6bf0cd2826c2b03f88c27bbd185f83dfc0559f7986ad5",
+      "block": 12370971,
+      "index": 180,
+      "gasUsed": 3159619,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "8b026d15c8c7c848"
+    },
+    {
+      "nonce": 75,
+      "hash": "0xbbaaee92536eeb4a8c4b8ccec89fe9fd1e8691a20fcaf33da31403cfa31a1e3e",
+      "block": 12370971,
+      "index": 182,
+      "gasUsed": 4876503,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "a5deb35f8ff6e95d"
+    },
+    {
+      "nonce": 76,
+      "hash": "0xc699c25a6410377356e879f590181f3c42b4dca02cbb383e5abdee3e02ab28b1",
+      "block": 12370971,
+      "index": 183,
+      "gasUsed": 961875,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "e9e191e387072ff8"
+    },
+    {
+      "nonce": 77,
+      "hash": "0xa601b3820272277a40dc85b46a00aacc240b1beecb857ff76e1217f212ce6dfc",
+      "block": 12370971,
+      "index": 184,
+      "gasUsed": 3257731,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "a665f98affe39fb1"
+    },
+    {
+      "nonce": 78,
+      "hash": "0x5fac96320c1ceab7f961b18b560d2635d77ec7d1e9571900f34ba53a567208ef",
+      "block": 12370971,
+      "index": 186,
+      "gasUsed": 796257,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "a15522d1e4a3a916"
+    },
+    {
+      "nonce": 79,
+      "hash": "0xaaa5fa7823c75ac47bf981e5ddabe95865c48d77016f622721e72e7d56274751",
+      "block": 12370972,
+      "index": 64,
+      "gasUsed": 2608278,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "e468a3beb7cc4529"
+    },
+    {
+      "nonce": 80,
+      "hash": "0x51256aee5908242fe266cdabec257227db26fa5fa82d0d9751f14fc1e1da82c8",
+      "block": 12370972,
+      "index": 65,
+      "gasUsed": 471345,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "f2a93ab185d3e377"
+    },
+    {
+      "nonce": 81,
+      "hash": "0x7d8b8bc778a05fc1b8105e3a51b608d4e1b7118d66ac50456e2b7fe36fac805d",
+      "block": 12370972,
+      "index": 66,
+      "gasUsed": 961887,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "39d0adc7360ef2f1"
+    },
+    {
+      "nonce": 82,
+      "hash": "0x56bb030d0b1f65ad5f90c0a626696b113548e2316f5a6e62836c2ae65fd8a575",
+      "block": 12370972,
+      "index": 67,
+      "gasUsed": 961875,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "fd73e86bd3dde849"
+    },
+    {
+      "nonce": 83,
+      "hash": "0xd23d7b8132b1c11e4fac6724b968e686e405c7377b75460bc3ce992f2029cb37",
+      "block": 12370972,
+      "index": 68,
+      "gasUsed": 3257731,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "3db635e6e194862f"
+    },
+    {
+      "nonce": 84,
+      "hash": "0x9443f3d008d87436ef801e1ee317330b3051cbb5282a136ae884d13cefa38c5f",
+      "block": 12370972,
+      "index": 69,
+      "gasUsed": 3257731,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "42354c48f529dc46"
+    },
+    {
+      "nonce": 85,
+      "hash": "0xd67b5eda5a3a6c970b451bf556b35aa446736ac960ec42473552e44b83caecf4",
+      "block": 12370972,
+      "index": 70,
+      "gasUsed": 3151318,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "c93e0acf30db5c7e"
+    },
+    {
+      "nonce": 86,
+      "hash": "0xeb32d7269cf671bcb6be78bd951fc52cbf31b23d6e1b391f911c8ce7bf1f7fbd",
+      "block": 12370972,
+      "index": 71,
+      "gasUsed": 5494959,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "edfe45318d2550f4"
+    },
+    {
+      "nonce": 87,
+      "hash": "0xd238a6ff8d957c6384a1bd1beb916d76214a95bea84fc94546f78b6d566a260f",
+      "block": 12370972,
+      "index": 72,
+      "gasUsed": 5373452,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "eded418e07ea2e71"
+    },
+    {
+      "nonce": 88,
+      "hash": "0x492f468e5bbc36fc0fec849b36374ee1b19a90c7148687ad69da781e296e22e9",
+      "block": 12370972,
+      "index": 73,
+      "gasUsed": 961875,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "9e585ffba6195739"
+    },
+    {
+      "nonce": 89,
+      "hash": "0xae642cc629247e94ab8ea195ef5d099ad961a261da09eea198c6f3f5f016f739",
+      "block": 12370972,
+      "index": 74,
+      "gasUsed": 3257551,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "a8bb04199db11fe5"
+    },
+    {
+      "nonce": 90,
+      "hash": "0x41b6af0fc6cadf44721952f9e61dc310e848ab32c1b7b583308a74df49d40d22",
+      "block": 12370972,
+      "index": 75,
+      "gasUsed": 3159691,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "7bf8b9cb8f3faee6"
+    },
+    {
+      "nonce": 91,
+      "hash": "0x7418fa13952f7404fcb8cda5196c264d3cee79a11d02524c7439b1000da72b02",
+      "block": 12370972,
+      "index": 76,
+      "gasUsed": 4531147,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "28ecd0890a0f693e"
+    },
+    {
+      "nonce": 92,
+      "hash": "0x1b6034d7416e06239039cff842370fc73856c084687b9ed4d581bf870cd063e5",
+      "block": 12370972,
+      "index": 77,
+      "gasUsed": 575231,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "edd1406f659d6e70"
+    },
+    {
+      "nonce": 93,
+      "hash": "0x32c9bec5f664fe68e44860f4cc4dc66a6d4be2cd5172f0b943ead6f2b559b9cd",
+      "block": 12370972,
+      "index": 78,
+      "gasUsed": 36394,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "9827d3f172c38e55"
+    },
+    {
+      "nonce": 94,
+      "hash": "0xcddd062f3db5dd815b365c5edc2c05c54306a0f5cec5f14898e92d6bebc3ae6e",
+      "block": 12370973,
+      "index": 5,
+      "gasUsed": 961887,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "b283176bf93304af"
+    },
+    {
+      "nonce": 95,
+      "hash": "0xb39f55c99335b5f6d52f95d53466025a3605dd674dc30b4e0d68005729cc85ec",
+      "block": 12370973,
+      "index": 6,
+      "gasUsed": 3257575,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "ce1a2484f2730fa4"
+    },
+    {
+      "nonce": 96,
+      "hash": "0x1ae47dc42feaa2378b3e08bd9e38f10eae44468860114c2e5fabf53a59dc4a51",
+      "block": 12370973,
+      "index": 7,
+      "gasUsed": 32215,
+      "status": "0x1",
+      "logs": 1,
+      "logsDigest": "d0dcb7a32bc1922b"
+    },
+    {
+      "nonce": 97,
+      "hash": "0xeb6ce4c69b7b4b7027e1748fe8b3d4169b943f0bd5b4f6d690ae20a3e3faf2c7",
+      "block": 12370973,
+      "index": 8,
+      "gasUsed": 3396408,
+      "status": "0x1",
+      "logs": 2,
+      "logsDigest": "b3ffd075314a9a87"
+    },
+    {
+      "nonce": 98,
+      "hash": "0xf3d2a906b045fca7838b726bec2f31e3a2796249fbc1d6a20908c74a6b3ff3e6",
+      "block": 12370973,
+      "index": 9,
+      "gasUsed": 3396420,
+      "status": "0x1",
+      "logs": 2,
+      "logsDigest": "61a99710cbdb1516"
+    }
+  ],
+  "blocks": {
+    "12370969": {
+      "timestamp": 1797702132,
+      "hash": "0xf866b792a6bb6d3af1c1384bf98e0022c95fa18dbc884d6eb4ae552747f9e126",
+      "txCount": 193
+    },
+    "12370970": {
+      "timestamp": 1797702144,
+      "hash": "0x0e360494f59ba8723f22c3cc5d76630f1307a49eefd03ce2f59fb75f9ca31c13",
+      "txCount": 195
+    },
+    "12370971": {
+      "timestamp": 1797702156,
+      "hash": "0x33c26e61bb0eca7497d905149d86fa094efb7719cb63b3f72e126bfe6e6c13ed",
+      "txCount": 211
+    },
+    "12370972": {
+      "timestamp": 1797702168,
+      "hash": "0xf72c31548e36257504ef739ff5fa57bc639a0e01cd796c2d91f7e969da833a9b",
+      "txCount": 139
+    },
+    "12370973": {
+      "timestamp": 1797702180,
+      "hash": "0x0c3c81c879248ae9054ec4c642b3aad1276838b276a03f3b5188bce622e018d8",
+      "txCount": 211
+    }
+  },
+  "reads": {
+    "block": 12370973,
+    "callsDigest": "a18611f159eda040d09169e58358ebd0dbaeb9d65838f546ae7dc4200a9c9531",
+    "results": [
+      {
+        "name": "A after: observationValues",
+        "sha256": "1ec8d631235682fd24e057012f76897bf99c294ba6c09d361017c8bcc83ba826",
+        "bytes": 960
+      },
+      {
+        "name": "A inverted: observationValues",
+        "sha256": "1abf86223f4a3140f6eebb96c72ad39441372423b7948944ab883bcf72056fe3",
+        "bytes": 960
+      },
+      {
+        "name": "C child: observationValues",
+        "sha256": "b0bc03e5696a94a2592954bc40380e95e4b938713f3c9a64313e0c12dc49bbcb",
+        "bytes": 960
+      },
+      {
+        "name": "D: getObservation",
+        "sha256": "4c57b2bdbff0bcd8ac1bb5526c11f5d41516499d06c5d28a142fa10a88f50692",
+        "bytes": 736
+      },
+      {
+        "name": "E: comparisonMetrics alpha vs beta",
+        "sha256": "7980783e7ff0e86f142c12703cf872e02ba01ab2a583998b6c2bff8e4af68925",
+        "bytes": 2304
+      },
+      {
+        "name": "E: comparisonMetrics alpha vs gamma",
+        "sha256": "bb3516e4f9f0c2e7e0989efbc3b2f30cc0e99fec9ce0bc4a06e42dfe82d9498d",
+        "bytes": 2304
+      },
+      {
+        "name": "F: comparisonState",
+        "sha256": "1a70a2fd848746d937eb8466881dee4bb973d44b1baa51bb6230fe42c25cc578",
+        "bytes": 32
+      },
+      {
+        "name": "F: getObservation all-new",
+        "sha256": "b1ac66d53c53b4f5f016143e5ff42f3a2ca69383c90b4f7e91d9a106eb20d043",
+        "bytes": 736
+      },
+      {
+        "name": "B: getAssociation",
+        "sha256": "faeb864bb224deae90a90544bdea85532858979081ba0d24a272eb13002f6d3a",
+        "bytes": 384
+      },
+      {
+        "name": "B: comparisonState",
+        "sha256": "4eaddc8cfcdd27223821e3e31ab54b2416dd3b0c1a86afd7e8d6538ca1bd0a77",
+        "bytes": 32
+      },
+      {
+        "name": "S: getObservation first",
+        "sha256": "ce326aaaa31f9225548e93ecd097083432cf15d427a9e2bee0866c2fb6b55e8c",
+        "bytes": 736
+      },
+      {
+        "name": "S: getObservation correction 1",
+        "sha256": "597f2757c9da6b0b7f0cc7f8255e9fe3718d691cbeb264983351274d920a571c",
+        "bytes": 736
+      },
+      {
+        "name": "S: getObservation correction 2",
+        "sha256": "12853f3a408854d1500ddeb3b3a4688ddec95a67d0b9bd1d84114935a4f686df",
+        "bytes": 736
+      },
+      {
+        "name": "S: getSeries",
+        "sha256": "91d6fa5221ff9961fcc5a2e631bde807882a981599197bf0d2e03cb36864a508",
+        "bytes": 480
+      }
+    ]
+  },
+  "probes": [
+    {
+      "name": "revision 1: DIRECT +5000000 on H(A|T), stored difference -250000",
+      "outcome": "revert",
+      "data": "0xa1d80c490000000000000000000000000000000000000000000000000000000000000002fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc2f7000000000000000000000000000000000000000000000000000000000004c4b40"
+    },
+    {
+      "name": "revision 0: DIRECT +5000000 on H(A|T), stored difference -250000",
+      "outcome": "success",
+      "data": "0x7de84b3f83f20d57fd567c5b01e55f0ded357c7806dd888726c1cc089447a656"
+    },
+    {
+      "name": "revision 1: DIRECT +7 on the entry count, stored 16 and 16",
+      "outcome": "revert",
+      "data": "0xa1d80c49000000000000000000000000000000000000000000000000000000000000000d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007"
+    },
+    {
+      "name": "revision 0: DIRECT +7 on the entry count, stored 16 and 16",
+      "outcome": "success",
+      "data": "0x2c6363122936a7a4057e561abd370ec1c42acdf5031ebda7ae3987177ca05b08"
+    },
+    {
+      "name": "revision 1: DIRECT on U where gamma's U is UNDEFINED",
+      "outcome": "revert",
+      "data": "0x082553780000000000000000000000000000000000000000000000000000000000000005"
+    },
+    {
+      "name": "revision 0: DIRECT on U where gamma's U is UNDEFINED",
+      "outcome": "success",
+      "data": "0xd7e04b710613ca3292270b50087992163dffff16b8b19a5e3453286c17b41768"
+    },
+    {
+      "name": "revision 1: DIRECT with reason code 0x0101",
+      "outcome": "revert",
+      "data": "0x605287b300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101"
+    },
+    {
+      "name": "revision 0: DIRECT with reason code 0x0101",
+      "outcome": "success",
+      "data": "0x76c358b458a011d57707982cd75cbda3e714794e0b591eb245d965fb27b5de61"
+    },
+    {
+      "name": "revision 1: DIRECT across scope rules (parent vs child)",
+      "outcome": "revert",
+      "data": "0x470c83ef0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "revision 1: sealed series, competing correction of the replaced reading",
+      "outcome": "revert",
+      "data": "0xe648d809c52f9f9d30e9e39b3372665e50f93dcb7c844cdf690fec3300e9ba4e78d23681"
+    },
+    {
+      "name": "revision 1: sealed series, new window",
+      "outcome": "revert",
+      "data": "0x68aacafc7ea8e9349db8f24d1ef0d0aef1cf32e26510fec42bff879867a3f824ece91885"
+    }
+  ]
+}

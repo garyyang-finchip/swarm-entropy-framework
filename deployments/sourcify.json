@@ -93,5 +93,22 @@
       "view": "https://repo.sourcify.dev/11155111/0xD8307D6e2473Ff12Fa6aDb67E0e06cd0f664922E",
       "lookup": "https://sourcify.dev/server/v2/contract/11155111/0xD8307D6e2473Ff12Fa6aDb67E0e06cd0f664922E"
     }
-  ]
+  ],
+  "revision1": {
+    "input": "standard JSON input of the import closure of contracts/SwarmEntropyRegistry.sol at revision 1 (7 sources; viaIR, optimizer 200 runs, evmVersion cancun), submitted with the creation transaction",
+    "contracts": [
+      {
+        "address": "0x780dcB5BDb41E489A6552D0A41Bc58eDC40CD90d",
+        "contract": "contracts/SwarmEntropyRegistry.sol:SwarmEntropyRegistry",
+        "match": "exact_match",
+        "creationMatch": "exact_match",
+        "runtimeMatch": "exact_match",
+        "verifiedAt": "2026-12-19T17:47:30Z",
+        "matchId": "62640524",
+        "creationTransaction": "0x06a8ca887de93e59467e24414ecb1620fd91a903dae1d40e91e9543b452da859",
+        "view": "https://repo.sourcify.dev/11155111/0x780dcB5BDb41E489A6552D0A41Bc58eDC40CD90d",
+        "lookup": "https://sourcify.dev/server/v2/contract/11155111/0x780dcB5BDb41E489A6552D0A41Bc58eDC40CD90d"
+      }
+    ]
+  }
 }

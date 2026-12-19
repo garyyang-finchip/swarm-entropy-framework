@@ -28,7 +28,7 @@ contracts/                           Hardhat sources: the SEF contracts plus tes
 test/                                32 tests: identifiers, identity against the real ERC-8447 registry, cases A-F, lifecycle and failure semantics, DIRECT differences and reason codes, corrections
 scripts/                             example generator, encoding-vector generator and checker, filing-package builder, Sepolia evidence run (direct and relayed), replay check
 docs/                                design notes, Magicians first post, filing steps, Sepolia evidence
-deployments/                         local rehearsal, Sepolia record, relay transactions and replay report
+deployments/                         local rehearsal, Sepolia records (revisions 0 and 1), relay transactions and replay reports
 ```
 
 `assets/erc-8568/contracts` is the filing copy of `contracts/` without the test fixtures; `scripts/make-filing-package.py` rebuilds `ercs-pr-package/` from the sources.
@@ -61,6 +61,14 @@ The Case E comparison shows the raw H(role | task) difference of −0.25 bit dec
 - **Revision 0 (2026-12-18).** First package.
 
 ## Deployments
+
+Sepolia (chain id 11155111), 2026-12-19, revision 1 registry over the revision-0 measure registry: cases A-F again, a sealed series corrected twice, every expected result met; the revision-1 checks refuse the four inconsistent `DIRECT` entries that the revision-0 registry accepts:
+
+| Contract | Address |
+|---|---|
+| `SwarmEntropyRegistry` (revision 1) | `0x780dcB5BDb41E489A6552D0A41Bc58eDC40CD90d` |
+
+Verified on Sourcify with an exact match (`deployments/sourcify.json`, key `revision1`). Record: [`deployments/sepolia-rev1.json`](deployments/sepolia-rev1.json).
 
 Sepolia (chain id 11155111), 2026-12-19, revision 0 contracts, cases A-F run end to end, every expected result met:
 

@@ -10,7 +10,8 @@
 //
 //   SEF_SIM_PK=<key> SEF_REPLAY=1 npx hardhat run scripts/relay-verify.ts
 //
-// SEF_SIM_PK only configures the replica's funded account; the replay itself sends the stored signed bytes.
+// SEF_SIM_PK only configures the replica's funded account and may be any key; the script funds the deployer on the
+// replica and the replay itself sends the stored signed bytes.
 import { ethers } from "hardhat";
 import { createHash } from "crypto";
 import * as fs from "fs";
@@ -23,6 +24,8 @@ async function main() {
   const plan = JSON.parse(fs.readFileSync(path.join(DIR, "phase-3.json"), "utf8"));
   const seen = JSON.parse(fs.readFileSync(path.join(DIR, "sepolia-observed.json"), "utf8"));
   const p = ethers.provider;
+  // The replica funds only SEF_SIM_PK's account; the stored transactions are the deployer's, so fund it here.
+  await p.send("hardhat_setBalance", [seen.deployer, "0x3635c9adc5dea00000"]);
   const byNonce = new Map<number, any>(plan.txs.map((t: any) => [t.nonce, t]));
   const blocks = Object.keys(seen.blocks).map(Number).sort((a, b) => a - b);
 

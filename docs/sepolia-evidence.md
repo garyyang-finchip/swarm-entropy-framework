@@ -1,14 +1,96 @@
 # Sepolia evidence — status: COMPLETE
 
+Two runs on Sepolia (chain id 11155111) from the same deployer, [`0xd05e8d04ab2AADe5B8787E7132fb7a983f3077E6`](https://sepolia.etherscan.io/address/0xd05e8d04ab2AADe5B8787E7132fb7a983f3077E6) (session-generated; key held only in the build session):
+
+- **Revision 1**: 43 transactions, nonces 56–98, blocks 12370969–12370973 (2026-12-19 UTC). The revision-1 `SwarmEntropyRegistry` over the unchanged `SEFMeasureRegistry`; cases A–F again; a sealed series corrected twice; eleven probes of the revision-1 checks. Section [Revision 1](#revision-1).
+- **Revision 0**: 56 transactions, nonces 0–55, blocks 12366158–12366197 (2026-12-19 UTC). The first package. Section [Revision 0](#revision-0).
+
+Every transaction has status 1. All counts are the synthetic fixtures of `assets/erc-8568/examples`; they are not measurements of real AI behaviour.
+
+## Revision 1
+
+The machine-readable record is [`deployments/sepolia-rev1.json`](../deployments/sepolia-rev1.json). The raw signed transactions and the probe calls are in `deployments/relay/rev1.json`, what Sepolia returned is in `deployments/relay/sepolia-observed-rev1.json`, and the replay comparison is in `deployments/relay/replay-report-rev1.json`.
+
+### Contracts
+
+| Contract | Address | Deployment |
+|---|---|---|
+| `SwarmEntropyRegistry` (revision 1) | [`0x780dcB5BDb41E489A6552D0A41Bc58eDC40CD90d`](https://sepolia.etherscan.io/address/0x780dcB5BDb41E489A6552D0A41Bc58eDC40CD90d) | block 12370969, [`0x06a8ca88…`](https://sepolia.etherscan.io/tx/0x06a8ca887de93e59467e24414ecb1620fd91a903dae1d40e91e9543b452da859) |
+
+Reused from revision 0, unchanged: `SEFMeasureRegistry` `0x0a8453DE4807cD9Ca6e7D3bbc7f7ea8f00D01095` and the reference measure, the ERC-8447 `SwarmRegistry` with swarms alpha and beta, and the ERC-8490 `AgentMeditationRegistry` with its cycle (seq 1, reported in block 12366190). The revision-0 `SwarmEntropyRegistry` `0xD8307D6e2473Ff12Fa6aDb67E0e06cd0f664922E` stays deployed; the probes below call both.
+
+### Cases: expected result and value read back from Sepolia
+
+| Case | Expected | Read back on Sepolia |
+|---|---|---|
+| A — allocation sharpening and role inversion | H(role\|task) 1000000 → 0; the inverted table keeps the entropies, mismatch 0 → 1000000 | after: H(role\|task) 0, mismatch 0; inverted: H(role\|task) 0, mismatch 1000000 |
+| B — maintenance window (ERC-8490) | the cycle reported in block 12366190 is associated with the after observation; the comparison stays current and carries a `confounded` annotation | association → registry `0xA44132798BFE5F665dB6D66868c3974aE918c6dF`, ref = cycle seq 1, block 12366190, metric mask 0x7f; comparison state CURRENT |
+| C — scope change | parent vs child INCOMPARABLE; common-scope replay ADJUSTED | both recorded (status 1) |
+| D — recomputation | three attestations: MATCH, DIVERGENT, MATERIAL_UNAVAILABLE; the observation is not changed | observation status RECORDED |
+| E — composition (Kitagawa) | alpha vs beta: ADJUSTED `0x0301`, delta +500000; alpha vs gamma: INSUFFICIENT `0x0202` | alpha vs beta: ADJUSTED `0x0301`, delta +500000; alpha vs gamma: INSUFFICIENT `0x0202`, no delta |
+| F — objection and withdrawal | the comparison old vs new reads STALE | comparison state STALE; observation `all-new` WITHDRAWN |
+| S — corrections after sealing | the series is sealed, then its window is corrected twice; the corrections form one chain | series SEALED with 3 observations; first: SUPERSEDED by correction 1; correction 1: revises first, SUPERSEDED by correction 2; correction 2: revises correction 1, RECORDED |
+
+All seven meet their expected result. Every comparison of cases A–F is the one computed by the reference client, and each of its `DIRECT` entries passes the revision-1 checks against the stored readings.
+
+#### Transactions of case S
+
+| S | Block | Transaction |
+|---|---|---|
+| openSeries alpha/sealed corrections | 12370973 | [`0xcddd062f…`](https://sepolia.etherscan.io/tx/0xcddd062f3db5dd815b365c5edc2c05c54306a0f5cec5f14898e92d6bebc3ae6e) |
+| record sealed: case-a-before | 12370973 | [`0xb39f55c9…`](https://sepolia.etherscan.io/tx/0xb39f55c99335b5f6d52f95d53466025a3605dd674dc30b4e0d68005729cc85ec) |
+| sealSeries (sealed corrections) | 12370973 | [`0x1ae47dc4…`](https://sepolia.etherscan.io/tx/0x1ae47dc42feaa2378b3e08bd9e38f10eae44468860114c2e5fabf53a59dc4a51) |
+| record sealed: correction 1 of the window | 12370973 | [`0xeb6ce4c6…`](https://sepolia.etherscan.io/tx/0xeb6ce4c69b7b4b7027e1748fe8b3d4169b943f0bd5b4f6d690ae20a3e3faf2c7) |
+| record sealed: correction 2 (of correction 1) | 12370973 | [`0xf3d2a906…`](https://sepolia.etherscan.io/tx/0xf3d2a906b045fca7838b726bec2f31e3a2796249fbc1d6a20908c74a6b3ff3e6) |
+
+The transactions of cases A–F are listed in `deployments/sepolia-rev1.json`, field `cases`.
+
+### Probes: the revision-1 checks on Sepolia
+
+`eth_call` at block 12370973, from the deployer. The first four entries are built on the Case E readings of each registry; the revision-0 column shows what revision 1 closes.
+
+| Probe | Revision 1 | Revision 0 |
+|---|---|---|
+| `DIRECT` +5000000 on H(role\|task); the stored readings differ by −250000 | `SEF_DirectDeltaMismatch(2, -250000, 5000000)` | accepted |
+| `DIRECT` +7 on the entry count; both stored readings are 16 | `SEF_DirectDeltaMismatch(13, 0, 7)` | accepted |
+| `DIRECT` on U(task\|role) where gamma's reading is UNDEFINED | `SEF_DirectNeedsValidReadings(5)` | accepted |
+| `DIRECT` with reason code `0x0101` | `SEF_ReasonClassMismatch(0, 257)` | accepted |
+| `DIRECT` across scope rules (parent vs child) | `SEF_DirectNeedsSameScopeRule(0)` | refused as well (Revision 0, Case C) |
+| sealed series: a second correction of the replaced first reading | `SEF_BadRevision(0xc52f9f9d30e9e39b3372665e50f93dcb7c844cdf690fec3300e9ba4e78d23681)` | — |
+| sealed series: a new window | `SEF_SeriesSealed(0x7ea8e9349db8f24d1ef0d0aef1cf32e26510fec42bff879867a3f824ece91885)` | — |
+
+### How the run was made, and how it was checked
+
+Same relay as revision 0 (`scripts/evidence-relay-rev1.ts`): the replica first replays the 56 revision-0 transactions at Sepolia's block numbers and timestamps, so that it holds Sepolia's state; the revision-1 transactions are then signed from nonce 56, executed on the replica, broadcast unchanged on Sepolia, and the probes are prepared with the revert data the replica returns.
+
+`scripts/relay-verify-rev1.ts` replays all 99 stored transactions (revision 0, then revision 1) on a fresh replica at Sepolia's block numbers and timestamps and in Sepolia's order, then compares every receipt's logs, fourteen read-backs and the eleven probes with what Sepolia returned. Result: logs identical for 99 of 99 transactions, read-backs identical for 14 of 14, probe outcomes and data identical for 11 of 11 (`allMatch: true`).
+
+Gas: total 136,030,995 for the 43 transactions, of which 28,290,472 for the registry deployment (3,983,154 on the replica), at an effective price of about 0.001 gwei: 0.000136 Sepolia ETH.
+
+The replay check needs no key of the deployer. `scripts/evidence-relay-rev1.ts` regenerates the signed transactions byte for byte only with the deployer key.
+
+```bash
+SEF_SIM_PK=<any private key> SEF_REPLAY=1 npx hardhat run scripts/relay-verify-rev1.ts
+npx ts-node --transpile-only scripts/make-sepolia-record-rev1.ts
+```
+
+### Source verification
+
+The revision-1 `SwarmEntropyRegistry` is verified on Sourcify with an exact match of both creation and runtime bytecode, metadata hash included (2026-12-19, compiler `0.8.28+commit.7893614a`, the standard JSON input of its import closure: 7 sources). Record: [`deployments/sourcify.json`](../deployments/sourcify.json), key `revision1`.
+
+| Contract | Address | Match | Source |
+|---|---|---|---|
+| `SwarmEntropyRegistry` (revision 1) | `0x780dcB5BDb41E489A6552D0A41Bc58eDC40CD90d` | exact_match (creation and runtime) | [Sourcify](https://repo.sourcify.dev/11155111/0x780dcB5BDb41E489A6552D0A41Bc58eDC40CD90d) |
+
+## Revision 0
+
 Contracts at revision 0. The comparison checks added in revision 1 (DIRECT differences against the stored readings, reason-code classes) are not in this deployment.
 
-Chain: Sepolia (chain id 11155111). Deployer: [`0xd05e8d04ab2AADe5B8787E7132fb7a983f3077E6`](https://sepolia.etherscan.io/address/0xd05e8d04ab2AADe5B8787E7132fb7a983f3077E6) (session-generated; key held only in the build session).
-
-56 transactions, nonces 0–55, Sepolia blocks 12366158–12366197 (2026-12-19 UTC), every one with status 1. All counts are the synthetic fixtures of `assets/erc-8568/examples`; they are not measurements of real AI behaviour.
+56 transactions, nonces 0–55, Sepolia blocks 12366158–12366197 (2026-12-19 UTC), every one with status 1.
 
 The machine-readable record is [`deployments/sepolia.json`](../deployments/sepolia.json). The raw signed transactions of all three phases are in `deployments/relay/phase-3.json` (the files of phases 1 and 2 are its prefixes and are regenerated by the script), what Sepolia returned is in `deployments/relay/sepolia-observed.json`, and the replay comparison is in `deployments/relay/replay-report.json`.
 
-## Contracts
+### Contracts
 
 | Contract | Address | Deployment |
 |---|---|---|
@@ -23,7 +105,7 @@ The ERC-8447 and ERC-8490 registries are the reference implementations vendored 
 - Reference measure: `measureId` `0xd9441bb09c4da167ca991fddd8746e093e0227633ae15149de79b33290bbc968`.
 - Swarms (ERC-8447, formed by the deployer): alpha `0x8e0fb4eb04c9d1a6275f3181e2e4a7f2332b9a9608ffc348b263725f18291e56`, beta `0x80005fad2e576267c158df845aca107dc5a935af1026a1db5510dc2b509c39fe`. The deployer is admitted, accepts the charter and is activated in both; it submits as `REPRESENTATIVE` (ERC-8447 `REPRESENT` authorization).
 
-## Cases: expected result and value read back from Sepolia
+### Cases: expected result and value read back from Sepolia
 
 | Case | Expected | Read back on Sepolia |
 |---|---|---|
@@ -36,7 +118,7 @@ The ERC-8447 and ERC-8490 registries are the reference implementations vendored 
 
 All six cases meet their expected result.
 
-### Transactions per case
+#### Transactions per case
 
 Setup (deployments, measure, swarms, ERC-8447 membership): nonces 0–10 and 12–17, blocks 12366158–12366190. The ERC-8490 enrolment (nonce 11) and cycle report (nonce 18) are listed under B.
 
@@ -97,7 +179,7 @@ Setup (deployments, measure, swarms, ERC-8447 membership): nonces 0–10 and 12�
 | annotate objection on case-f-all-new | 12366194 | [`0x63ac93e4…`](https://sepolia.etherscan.io/tx/0x63ac93e40b899057646add8383cd60bb4e5493675607b38cdaafeb4493c26326) |
 | withdraw case-f-all-new | 12366194 | [`0xacfd7215…`](https://sepolia.etherscan.io/tx/0xacfd72154a2e44f06af9e661bcb61efa5c4bb87b23b792fc8849d426e55de530) |
 
-## How the run was made, and how it was checked
+### How the run was made, and how it was checked
 
 The build session can sign but cannot reach a Sepolia RPC, so the run used a relay (`scripts/evidence-relay.ts`):
 
@@ -114,11 +196,11 @@ The replay check runs from the stored signed transactions and does not depend on
 To repeat the check:
 
 ```bash
-SEF_SIM_PK=<any funded-account key for the replica> SEF_REPLAY=1 npx hardhat run scripts/relay-verify.ts
+SEF_SIM_PK=<any private key> SEF_REPLAY=1 npx hardhat run scripts/relay-verify.ts
 npx ts-node --transpile-only scripts/make-sepolia-record.ts
 ```
 
-## Source verification
+### Source verification
 
 All eight deployed contracts are verified on Sourcify with an exact match of both creation and runtime bytecode, metadata hash included (2026-12-19, compiler `0.8.28+commit.7893614a`, the standard JSON input of this repository's build). Record: [`deployments/sourcify.json`](../deployments/sourcify.json).
 

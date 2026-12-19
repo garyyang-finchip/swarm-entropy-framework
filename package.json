@@ -1,6 +1,6 @@
 {
   "name": "swarm-entropy-framework",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Swarm Entropy Framework (SEF) reference implementation: registries, recomputation clients, tests",
   "scripts": {
     "compile": "hardhat compile",
