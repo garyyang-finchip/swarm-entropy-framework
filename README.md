@@ -25,7 +25,7 @@ assets/erc-8568/
   examples/                          reference measure, manifests of cases A-F, comparison policies (synthetic fixtures)
   vectors/                           math-vectors.json, encoding-vectors.json, interface-ids.json
 contracts/                           Hardhat sources: the SEF contracts plus test fixtures (vendored ERC-8447 and ERC-8490 reference registries)
-test/                                26 tests: identifiers, identity against the real ERC-8447 registry, cases A-F, lifecycle and failure semantics
+test/                                32 tests: identifiers, identity against the real ERC-8447 registry, cases A-F, lifecycle and failure semantics, DIRECT differences and reason codes, corrections
 scripts/                             example generator, encoding-vector generator and checker, filing-package builder, Sepolia evidence run (direct and relayed), replay check
 docs/                                design notes, Magicians first post, filing steps, Sepolia evidence
 deployments/                         local rehearsal, Sepolia record, relay transactions and replay report
@@ -37,7 +37,7 @@ deployments/                         local rehearsal, Sepolia record, relay tran
 
 ```bash
 npm install                                   # Hardhat 2, ethers v6, solc-js 0.8.28 (no compiler download needed)
-npx hardhat test                              # 26 tests, cases A-F against the vendored ERC-8447 / ERC-8490 registries
+npx hardhat test                              # 32 tests, cases A-F against the vendored ERC-8447 / ERC-8490 registries
 pip install eth-abi pycryptodome
 python3 -I clients/python/sef_recompute.py vectors assets/erc-8568/vectors/math-vectors.json      # 90 checks
 npx ts-node --transpile-only clients/ts/sef-recompute.ts vectors assets/erc-8568/vectors/math-vectors.json
@@ -55,9 +55,14 @@ npx ts-node --transpile-only clients/ts/sef-recompute.ts compare --measure $M --
 
 The Case E comparison shows the raw H(role | task) difference of −0.25 bit decomposed into +0.50 bit within task classes and −0.75 bit of task composition, and the standardized (ADJUSTED) difference of +0.50 bit.
 
+## Revisions
+
+- **Revision 1 (2026-12-20).** A `DIRECT` comparison entry is checked against the two stored readings: both `VALID`, a difference present and within one unit of the stored difference (exact for counts, bytes and seconds); reason codes must belong to their verdict's class. The text states that corrections remain possible after sealing and form one chain per window. Function signatures, events and interface identifiers are unchanged. Details: `docs/design-notes.md` Section 8.
+- **Revision 0 (2026-12-18).** First package.
+
 ## Deployments
 
-Sepolia (chain id 11155111), 2026-12-19, cases A-F run end to end, every expected result met:
+Sepolia (chain id 11155111), 2026-12-19, revision 0 contracts, cases A-F run end to end, every expected result met:
 
 | Contract | Address |
 |---|---|

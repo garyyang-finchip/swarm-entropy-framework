@@ -1,5 +1,7 @@
 # Sepolia evidence — status: COMPLETE
 
+Contracts at revision 0. The comparison checks added in revision 1 (DIRECT differences against the stored readings, reason-code classes) are not in this deployment.
+
 Chain: Sepolia (chain id 11155111). Deployer: [`0xd05e8d04ab2AADe5B8787E7132fb7a983f3077E6`](https://sepolia.etherscan.io/address/0xd05e8d04ab2AADe5B8787E7132fb7a983f3077E6) (session-generated; key held only in the build session).
 
 56 transactions, nonces 0–55, Sepolia blocks 12366158–12366197 (2026-12-19 UTC), every one with status 1. All counts are the synthetic fixtures of `assets/erc-8568/examples`; they are not measurements of real AI behaviour.
@@ -106,6 +108,8 @@ The build session can sign but cannot reach a Sepolia RPC, so the run used a rel
 Result of step 3: logs identical for 56 of 56 transactions, read-backs identical for 10 of 10, DIRECT probe revert data identical (`allMatch: true`).
 
 Gas: Sepolia now prices state creation far above the replica's schedule (`SpecValidator` deployment: 4,176,080 gas on Sepolia against 608,214 on the replica; `LifecycleLib`: 30,640,891, above the 2^24 per-transaction cap, which Sepolia accepted). Gas used is the only field that differs between Sepolia and the replica. Total 264,911,936 gas (147,593,035 of it deployments) at an effective price of about 0.001 gwei: 0.000265 Sepolia ETH.
+
+The replay check runs from the stored signed transactions and does not depend on the current sources. `scripts/evidence-relay.ts` regenerates those transactions byte for byte only from the revision-0 sources (repository commit `6a5faf8`).
 
 To repeat the check:
 

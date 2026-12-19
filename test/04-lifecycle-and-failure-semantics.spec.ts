@@ -79,13 +79,16 @@ describe("Lifecycle and failure semantics", () => {
     const base = { left: a, right: b, questionHash: b32("q"), policyHash: b32("p"), resultCommitment: b32("r") };
     await expect(registry.recordComparison({ ...base, metrics: directAll(new Array(13).fill(0)) })).to.be.revertedWithCustomError(registry, "SEF_BadMetrics").withArgs(13, 14);
     const m = directAll(new Array(14).fill(0));
-    m[3] = { verdict: Verdict.DIRECT, reasonCode: 0, delta: 5n, deltaValidity: DeltaValidity.NONE, adjustmentHash: ZeroHash };
+    m[3] = { verdict: Verdict.ADJUSTED, reasonCode: 0x0301, delta: 5n, deltaValidity: DeltaValidity.NONE, adjustmentHash: b32("weights") };
     await expect(registry.recordComparison({ ...base, metrics: m })).to.be.revertedWithCustomError(registry, "SEF_DeltaNotAllowed").withArgs(3);
+    // the two readings are identical, so a DIRECT difference other than zero (within one microbit) is refused
     m[3] = { verdict: Verdict.DIRECT, reasonCode: 0, delta: -5n, deltaValidity: DeltaValidity.VALID, adjustmentHash: ZeroHash };
+    await expect(registry.recordComparison({ ...base, metrics: m })).to.be.revertedWithCustomError(registry, "SEF_DirectDeltaMismatch").withArgs(3, 0, -5);
+    m[3] = { verdict: Verdict.DIRECT, reasonCode: 0, delta: -1n, deltaValidity: DeltaValidity.VALID, adjustmentHash: ZeroHash };
     const cid = await registry.recordComparison.staticCall({ ...base, metrics: m });
     await expect(registry.recordComparison({ ...base, metrics: m })).to.emit(registry, "ComparisonRecorded");
     await expect(registry.recordComparison({ ...base, metrics: m })).to.be.revertedWithCustomError(registry, "SEF_AlreadyExists");
-    expect((await registry.comparisonMetrics(cid))[3].delta).to.equal(-5n);
+    expect((await registry.comparisonMetrics(cid))[3].delta).to.equal(-1n);
     await expect(registry.getComparison(b32("none"))).to.be.revertedWithCustomError(registry, "SEF_UnknownComparison");
     expect(await registry.comparisonState(b32("none"))).to.equal(0);
     // a reading of another measure cannot be compared with these
