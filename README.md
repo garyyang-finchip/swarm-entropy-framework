@@ -26,8 +26,9 @@ assets/erc-8568/
   vectors/                           math-vectors.json, encoding-vectors.json, interface-ids.json
 contracts/                           Hardhat sources: the SEF contracts plus test fixtures (vendored ERC-8447 and ERC-8490 reference registries)
 test/                                26 tests: identifiers, identity against the real ERC-8447 registry, cases A-F, lifecycle and failure semantics
-scripts/                             example generator, encoding-vector generator and checker, filing-package builder, Sepolia evidence run
+scripts/                             example generator, encoding-vector generator and checker, filing-package builder, Sepolia evidence run (direct and relayed), replay check
 docs/                                design notes, Magicians first post, filing steps, Sepolia evidence
+deployments/                         local rehearsal, Sepolia record, relay transactions and replay report
 ```
 
 `assets/erc-8568/contracts` is the filing copy of `contracts/` without the test fixtures; `scripts/make-filing-package.py` rebuilds `ercs-pr-package/` from the sources.
@@ -56,7 +57,16 @@ The Case E comparison shows the raw H(role | task) difference of −0.25 bit dec
 
 ## Deployments
 
-See [`docs/sepolia-evidence.md`](docs/sepolia-evidence.md) and `deployments/`. Items not yet performed are listed there as pending.
+Sepolia (chain id 11155111), 2026-12-19, cases A-F run end to end, every expected result met:
+
+| Contract | Address |
+|---|---|
+| `SEFMeasureRegistry` | `0x0a8453DE4807cD9Ca6e7D3bbc7f7ea8f00D01095` |
+| `SwarmEntropyRegistry` | `0xD8307D6e2473Ff12Fa6aDb67E0e06cd0f664922E` |
+| ERC-8447 `SwarmRegistry` (vendored reference) | `0xc313f529fA79A76Fb150D924839EC946e5bAd9b6` |
+| ERC-8490 `AgentMeditationRegistry` (vendored reference) | `0xA44132798BFE5F665dB6D66868c3974aE918c6dF` |
+
+Transactions, blocks, expected results next to the values read back, and the replay check: [`docs/sepolia-evidence.md`](docs/sepolia-evidence.md) and [`deployments/sepolia.json`](deployments/sepolia.json). The local rehearsal is `deployments/hardhat.json`.
 
 ## License
 

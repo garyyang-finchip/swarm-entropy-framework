@@ -21,7 +21,23 @@ const config: HardhatUserConfig = {
   paths: { sources: "./contracts", tests: "./test" },
   mocha: { timeout: 120000 },
   networks: {
-    hardhat: { allowUnlimitedContractSize: false },
+    hardhat: process.env.SEF_SIM_PK
+      ? {
+          // Local replica of Sepolia for the browser-relay evidence run: same chain id, same deployer key,
+          // so the signed transactions produced here are byte-identical to the ones broadcast on Sepolia.
+          chainId: 11155111,
+          // SEF_REPLAY: exact replay of the Sepolia blocks (scripts/relay-verify.ts) needs a genesis early enough
+          // to reach Sepolia's block numbers at one second per block, a zero base fee and room for whole blocks.
+          initialDate: process.env.SEF_REPLAY ? "2026-07-28T00:00:00Z" : "2026-12-18T00:00:00Z",
+          ...(process.env.SEF_REPLAY ? { initialBaseFeePerGas: 0 } : {}),
+          accounts: [{ privateKey: process.env.SEF_SIM_PK, balance: "100000000000000000000" }],
+          // Prague: no per-transaction gas cap locally. Sepolia accepts transactions above 2^24 gas once
+          // state-creation gas is counted separately, and its higher state-creation prices change gas
+          // used only, not results, logs or addresses.
+          hardfork: "prague",
+          blockGasLimit: process.env.SEF_REPLAY ? 1_000_000_000 : 120_000_000,
+        }
+      : { allowUnlimitedContractSize: false },
     sepolia: {
       url: process.env.SEPOLIA_RPC_URL || "https://ethereum-sepolia-rpc.publicnode.com",
       accounts: process.env.DEPLOYER_PK ? [process.env.DEPLOYER_PK] : [],

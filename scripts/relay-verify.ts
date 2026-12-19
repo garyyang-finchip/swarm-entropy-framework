@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: CC0-1.0
+// Exact replay of the Sepolia evidence run, block by block, on a local replica, and comparison with what was
+// observed on Sepolia.
+//
+// The raw transactions of deployments/relay/phase-3.json are mined locally at Sepolia's block numbers and
+// timestamps and in Sepolia's order (deployments/relay/sepolia-observed.json). Every receipt's logs are then
+// compared with the Sepolia receipt's logs digest, every read-back with the Sepolia eth_call digest, and the
+// DIRECT probe with the revert data Sepolia returned. Gas used differs (Sepolia prices state creation higher);
+// nothing else may.
+//
+//   SEF_SIM_PK=<key> SEF_REPLAY=1 npx hardhat run scripts/relay-verify.ts
+//
+// SEF_SIM_PK only configures the replica's funded account; the replay itself sends the stored signed bytes.
+import { ethers } from "hardhat";
+import { createHash } from "crypto";
+import * as fs from "fs";
+import * as path from "path";
+
+const DIR = path.join(__dirname, "..", "deployments", "relay");
+const sha = (s: string) => createHash("sha256").update(s).digest("hex");
+
+async function main() {
+  const plan = JSON.parse(fs.readFileSync(path.join(DIR, "phase-3.json"), "utf8"));
+  const seen = JSON.parse(fs.readFileSync(path.join(DIR, "sepolia-observed.json"), "utf8"));
+  const p = ethers.provider;
+  const byNonce = new Map<number, any>(plan.txs.map((t: any) => [t.nonce, t]));
+  const blocks = Object.keys(seen.blocks).map(Number).sort((a, b) => a - b);
+
+  await p.send("evm_setAutomine", [false]);
+  for (const bn of blocks) {
+    const cur = Number(await p.send("eth_blockNumber", []));
+    const gap = bn - cur - 1;
+    if (gap < 0) throw new Error(`replica already past block ${bn}`);
+    if (gap > 0) await p.send("hardhat_mine", ["0x" + gap.toString(16), "0x1"]);
+    const txs = seen.txs.filter((t: any) => t.block === bn).sort((a: any, b: any) => a.nonce - b.nonce);
+    for (const t of txs) {
+      const h = await p.send("eth_sendRawTransaction", [byNonce.get(t.nonce).raw]);
+      if (h !== t.hash) throw new Error(`hash mismatch at nonce ${t.nonce}`);
+    }
+    await p.send("evm_mine", [seen.blocks[String(bn)].timestamp]);
+  }
+
+  const report: any = { chainId: 11155111, replayedBlocks: blocks.length, txs: [], reads: [], directProbe: {}, allMatch: true };
+  for (const t of seen.txs) {
+    const rc = await p.send("eth_getTransactionReceipt", [t.hash]);
+    const blk = await p.send("eth_getBlockByNumber", [rc.blockNumber, false]);
+    const logs = rc.logs.map((l: any) => [l.address.toLowerCase(), l.topics, l.data]);
+    const digest = sha(JSON.stringify(logs)).slice(0, 16);
+    const row = {
+      nonce: t.nonce, hash: t.hash, block: Number(rc.blockNumber), timestamp: Number(blk.timestamp), status: rc.status,
+      contractAddress: rc.contractAddress, sepoliaGasUsed: t.gasUsed, replicaGasUsed: Number(rc.gasUsed),
+      logs: logs.length, logsDigest: digest,
+      match: Number(rc.blockNumber) === t.block && Number(blk.timestamp) === seen.blocks[String(t.block)].timestamp && rc.status === t.status && digest === t.logsDigest && logs.length === t.logs,
+      replicaLogs: rc.logs.map((l: any) => ({ address: l.address, topics: l.topics, data: l.data })),
+    };
+    if (!row.match) report.allMatch = false;
+    report.txs.push(row);
+  }
+
+  const calls = plan.reads.calls.map((c: any) => [c.name, c.data]);
+  report.readsCallsMatch = sha(JSON.stringify(calls)) === seen.reads.callsDigest;
+  if (!report.readsCallsMatch) report.allMatch = false;
+  for (let i = 0; i < calls.length; i++) {
+    const out = await p.send("eth_call", [{ to: plan.reads.to, data: calls[i][1] }, "0x" + seen.reads.block.toString(16)]);
+    const exp = seen.reads.results[i];
+    const match = exp.name === calls[i][0] && sha(out) === exp.sha256;
+    if (!match) report.allMatch = false;
+    report.reads.push({ name: calls[i][0], match, result: out });
+  }
+
+  const probe = plan.cases.C.directProbe;
+  let revertData = "";
+  try { await p.send("eth_call", [{ from: probe.from, to: probe.to, data: probe.data }, "latest"]); }
+  catch (e: any) { revertData = e?.data ?? e?.error?.data ?? ""; }
+  report.directProbe = { expected: seen.directProbe.revertData, replica: revertData, match: revertData === seen.directProbe.revertData };
+  if (!report.directProbe.match) report.allMatch = false;
+
+  fs.writeFileSync(path.join(DIR, "replay-report.json"), JSON.stringify(report, null, 2) + "\n");
+  const bad = report.txs.filter((r: any) => !r.match).map((r: any) => r.nonce);
+  console.log(`replayed ${report.txs.length} txs in ${blocks.length} Sepolia blocks; logs mismatches: ${bad.length ? bad.join(",") : "none"}; ` +
+    `reads ${report.reads.filter((r: any) => r.match).length}/${report.reads.length}; probe ${report.directProbe.match ? "match" : "MISMATCH"}; allMatch=${report.allMatch}`);
+  if (!report.allMatch) process.exitCode = 1;
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

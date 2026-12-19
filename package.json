@@ -11,7 +11,10 @@
     "examples": "python3 -I scripts/make-examples.py",
     "filing": "python3 -I scripts/make-filing-package.py",
     "evidence:local": "hardhat run scripts/evidence-run.ts",
-    "evidence:sepolia": "hardhat run scripts/evidence-run.ts --network sepolia"
+    "evidence:sepolia": "hardhat run scripts/evidence-run.ts --network sepolia",
+    "evidence:relay": "hardhat run scripts/evidence-relay.ts",
+    "evidence:verify": "SEF_REPLAY=1 hardhat run scripts/relay-verify.ts",
+    "evidence:record": "ts-node --transpile-only scripts/make-sepolia-record.ts"
   },
   "license": "CC0-1.0",
   "devDependencies": {
